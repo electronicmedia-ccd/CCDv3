@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NLC India Limited | Tenders &amp; Contracts</title>
+
+  <!-- Global Stylesheet for Header, Navigation & Footer -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Google Fonts: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome 6.5.0 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/logo2.png">
+
+  <style>
+    /* ==========================================================================
+       SCOPED STYLES FOR TENDERS & CONTRACTS (.tc-wrapper)
+       Strictly isolated from global style.css (<header>, <nav>, <footer>)
+       ========================================================================== */
+    .tc-wrapper {
+      --nlc-navy: #002b49;
+      --nlc-blue: #1e3a8a;
+      --nlc-accent: #0284c7;
+      --nlc-gold: #f59e0b;
+      --nlc-bg: #f8fafc;
+      --nlc-text: #0f172a;
+      --nlc-muted: #64748b;
+      --tc-surface: rgba(255, 255, 255, 0.9);
+      --tc-border: #e2e8f0;
+      --tc-shadow-sm: 0 4px 12px rgba(0, 43, 73, 0.05);
+      --tc-shadow-md: 0 12px 28px -6px rgba(0, 43, 73, 0.08);
+      --tc-shadow-lg: 0 20px 38px -10px rgba(0, 43, 73, 0.14);
+      --tc-transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+
+      font-family: 'Poppins', sans-serif;
+      color: var(--nlc-text);
+      background-color: var(--nlc-bg);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    .tc-wrapper,
+    .tc-wrapper *,
+    .tc-wrapper *::before,
+    .tc-wrapper *::after {
+      box-sizing: border-box;
+    }
+
+    .tc-wrapper .tc-container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .tc-wrapper .tc-section {
+      padding: 76px 0;
+    }
+
+    .tc-wrapper .tc-section-white {
+      background-color: #ffffff;
+      border-top: 1px solid var(--tc-border);
+      border-bottom: 1px solid var(--tc-border);
+    }
+
+    /* Section Headings */
+    .tc-wrapper .tc-section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 48px;
+    }
+
+    .tc-wrapper .tc-section-header h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--nlc-navy);
+      margin: 0 0 12px;
+      line-height: 1.25;
+    }
+
+    .tc-wrapper .tc-divider {
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--nlc-gold), var(--nlc-accent));
+      border-radius: 4px;
+      margin: 0 auto 16px;
+    }
+
+    .tc-wrapper .tc-section-header p {
+      font-size: 0.98rem;
+      color: var(--nlc-muted);
+      margin: 0;
+    }
+
+    /* ==========================================================================
+       1. HERO BANNER
+       ========================================================================== */
+    .tc-wrapper .tc-hero {
+      position: relative;
+      background: linear-gradient(135deg, #002b49 0%, #1e3a8a 65%, #0284c7 100%);
+      color: #ffffff;
+      padding: 78px 0;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .tc-wrapper .tc-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-size: 24px 24px;
+      pointer-events: none;
+    }
+
+    .tc-wrapper .tc-hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .tc-wrapper .tc-hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .tc-wrapper .tc-hero h1 {
+      font-size: 2.85rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0 0 14px;
+      line-height: 1.2;
+    }
+
+    .tc-wrapper .tc-hero h1 span {
+      color: var(--nlc-gold);
+    }
+
+    .tc-wrapper .tc-hero p {
+      font-size: 1.05rem;
+      color: #e2e8f0;
+      margin: 0 auto 28px;
+      max-width: 680px;
+      font-weight: 400;
+    }
+
+    .tc-wrapper .tc-hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .tc-wrapper .tc-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 24px;
+      border-radius: 10px;
+      background: var(--nlc-gold);
+      color: var(--nlc-navy);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: var(--tc-transition);
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.25);
+    }
+
+    .tc-wrapper .tc-btn-primary:hover {
+      background: #fbbf24;
+      transform: translateY(-2px);
+    }
+
+    .tc-wrapper .tc-btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 24px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      backdrop-filter: blur(8px);
+      transition: var(--tc-transition);
+    }
+
+    .tc-wrapper .tc-btn-outline:hover {
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       2. ABOUT TENDERS & CONTRACTS (2-COLUMN LAYOUT)
+       ========================================================================== */
+    .tc-wrapper .tc-about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .tc-wrapper .tc-about-copy h2 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--nlc-navy);
+      margin: 0 0 12px;
+      line-height: 1.25;
+    }
+
+    .tc-wrapper .tc-about-copy .tc-divider {
+      margin: 0 0 20px;
+    }
+
+    .tc-wrapper .tc-about-copy p {
+      font-size: 0.96rem;
+      color: var(--nlc-muted);
+      margin: 0 0 14px;
+    }
+
+    .tc-wrapper .tc-about-copy p:last-child {
+      margin-bottom: 0;
+    }
+
+    .tc-wrapper .tc-compliance-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(241, 245, 249, 0.9));
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--tc-border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--tc-shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .tc-wrapper .tc-pillar-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .tc-wrapper .tc-pillar-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--nlc-navy), var(--nlc-blue));
+      color: var(--nlc-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .tc-wrapper .tc-pillar-row h3 {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--nlc-navy);
+      margin: 0 0 4px;
+    }
+
+    .tc-wrapper .tc-pillar-row p {
+      font-size: 0.85rem;
+      color: var(--nlc-muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* ==========================================================================
+       3. CORE PROCUREMENT PORTFOLIO (3x2 GRID)
+       ========================================================================== */
+    .tc-wrapper .tc-portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .tc-wrapper .tc-portfolio-card {
+      background: var(--tc-surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--tc-border);
+      border-radius: 18px;
+      padding: 28px 24px;
+      box-shadow: var(--tc-shadow-sm);
+      transition: var(--tc-transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tc-wrapper .tc-portfolio-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--tc-shadow-lg);
+      border-color: #93c5fd;
+    }
+
+    .tc-wrapper .tc-card-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      color: var(--nlc-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 18px;
+      transition: var(--tc-transition);
+    }
+
+    .tc-wrapper .tc-portfolio-card:hover .tc-card-icon {
+      background: linear-gradient(135deg, var(--nlc-navy), var(--nlc-accent));
+      color: #ffffff;
+    }
+
+    .tc-wrapper .tc-portfolio-card h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--nlc-navy);
+      margin: 0 0 10px;
+    }
+
+    .tc-wrapper .tc-portfolio-card p {
+      font-size: 0.89rem;
+      color: var(--nlc-muted);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       4. OFFICIAL TENDER PORTALS (DEDICATED 3-COLUMN SECTION)
+       ========================================================================== */
+    .tc-wrapper .tc-portals-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .tc-wrapper .tc-portal-card {
+      background: var(--tc-surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--tc-border);
+      border-radius: 18px;
+      padding: 32px 24px;
+      box-shadow: var(--tc-shadow-md);
+      transition: var(--tc-transition);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .tc-wrapper .tc-portal-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--tc-shadow-lg);
+      border-color: #93c5fd;
+    }
+
+    .tc-wrapper .tc-portal-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--nlc-navy), var(--nlc-blue));
+      color: var(--nlc-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      margin-bottom: 20px;
+    }
+
+    .tc-wrapper .tc-portal-card h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--nlc-navy);
+      margin: 0 0 10px;
+    }
+
+    .tc-wrapper .tc-portal-card p {
+      font-size: 0.89rem;
+      color: var(--nlc-muted);
+      margin: 0 0 22px;
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .tc-wrapper .tc-portal-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      border: 1px solid var(--tc-border);
+      color: var(--nlc-blue);
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--tc-transition);
+    }
+
+    .tc-wrapper .tc-portal-btn:hover {
+      background: var(--nlc-navy);
+      color: #ffffff;
+      border-color: var(--nlc-navy);
+    }
+
+    /* ==========================================================================
+       5. CONTACT US (DEDICATED 3-CARD SECTION, FORM-FREE)
+       ========================================================================== */
+    .tc-wrapper .tc-contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .tc-wrapper .tc-contact-card {
+      background: var(--tc-surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--tc-border);
+      border-radius: 18px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: var(--tc-shadow-md);
+      transition: var(--tc-transition);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .tc-wrapper .tc-contact-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--tc-shadow-lg);
+      border-color: #93c5fd;
+    }
+
+    .tc-wrapper .tc-contact-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      color: var(--nlc-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 18px;
+      transition: var(--tc-transition);
+    }
+
+    .tc-wrapper .tc-contact-card:hover .tc-contact-icon {
+      background: linear-gradient(135deg, var(--nlc-navy), var(--nlc-accent));
+      color: #ffffff;
+    }
+
+    .tc-wrapper .tc-contact-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--nlc-navy);
+      margin: 0 0 12px;
+    }
+
+    .tc-wrapper .tc-contact-card p {
+      font-size: 0.9rem;
+      color: var(--nlc-muted);
+      margin: 0;
+      line-height: 1.7;
+    }
+
+    .tc-wrapper .tc-contact-card a {
+      color: var(--nlc-accent);
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .tc-wrapper .tc-contact-card a:hover {
+      color: var(--nlc-navy);
+      text-decoration: underline;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 992px) {
+      .tc-wrapper .tc-about-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .tc-wrapper .tc-portfolio-grid,
+      .tc-wrapper .tc-portals-grid,
+      .tc-wrapper .tc-contact-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .tc-wrapper .tc-section {
+        padding: 56px 0;
+      }
+      .tc-wrapper .tc-hero {
+        padding: 58px 0;
+      }
+      .tc-wrapper .tc-hero h1 {
+        font-size: 2.1rem;
+      }
+      .tc-wrapper .tc-section-header h2,
+      .tc-wrapper .tc-about-copy h2 {
+        font-size: 1.65rem;
+      }
+      .tc-wrapper .tc-portfolio-grid,
+      .tc-wrapper .tc-portals-grid,
+      .tc-wrapper .tc-contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- EXACT VERBATIM HEADER -->
+  <header>
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">
+          <img src="images/logo.png" loading="lazy" decoding="async" alt="NLC Logo" class="logoimg">
+          <div class="brand-text">
+            <h1 class="p1">
+              NLC India Limited
+              <span class="p2">('Navratna' - Government of India Enterprise)</span>
+            </h1>
+            <p class="p3">CORPORATE COMMUNICATIONS DEPARTMENT</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="navbar">
+      <div class="container navbar-inner">
+        <ul class="nav-links">
+          <li><a href="index.html#portrait-slider">HOME</a></li>
+          <li><a href="index.html#about">ABOUT</a></li>
+
+          <li class="dropdown">
+            <a href="index.html#services" class="dropdown-toggle">DIVISIONS<span class="arrow"></span></a>
+            <ul class="submenu">
+              <li><a href="advertisement.html">Advertisements &amp; Sponsorships</a></li>
+              <li><a href="electronic-media.html">Electronic Media</a></li>
+              <li><a href="">Events &amp; Exhibitions</a></li>
+              <li><a href="guest-house.html">Guest Houses</a></li>
+              <li><a href="http://hrapps.nlcindia.com/holidayhomes/index.cfm">Holiday Homes</a></li>
+              <li><a href="industrial-visit.html">Industrial Visits</a></li>
+              <li><a href="photo-videography.html">Photography and Videography</a></li>
+              <li><a href="print-media.html">Print Media</a></li>
+              <li><a href="tender-contracts.html">Tenders</a></li>
+            </ul>
+          </li>
+
+          <li class="dropdown">
+            <ul class="submenu">
+              <li><a href="photo-gallery.html">Photos Gallery</a></li>
+              <li><a href="enews-papers.html">E-News Papers</a></li>
+              <li><a href="pasm.html">PASM</a></li>
+            </ul>
+          </li>
+
+          <li class="dropdown">
+            <a class="dropdown-toggle">QUICK LINKS &amp; DOWNLOADS<span class="arrow"></span></a>
+            <ul class="submenu">
+              <li><a href="logos.html" target="_new">NLCIL SUBSIDIARIES LOGOS</a></li>
+              <li><a href="images/logo.png" target="_new">NLCIL LOGO</a></li>
+              <li><a href="images/NLCIL_Special_logo 70 Years.png" target="_new">NLCIL 70<sup>th</sup> YEAR LOGO</a></li>
+              <li><a href="images/Lion_Mascot.png" target="_new">NLCIL NEYON MASCOT</a></li>
+              <li><a href="images/NLCIL-CorporateIdentity Manual.pdf" target="_new">NLCIL CORPORATE IDENTITY MANUAL</a></li>
+              <li><a href="images/Social media QR.png" target="_new">NLCIL SOCIAL MEDIA QR</a></li>
+              <li><a href="images/Vision Mission.jpeg" target="_new">NLCIL VISION MISSION</a></li>
+              <li><a href="images/Core Values English.jpeg" target="_new">NLCIL CORE VALUES</a></li>
+              <li><a href="https://drive.google.com/file/d/1DWem-NMva3W9RwPB_Ec2r1c06kmfD0zs/view?pli=1" target="_blank">NLCIL THEME SONG</a></li>
+            </ul>
+          </li>
+
+          <li class="dropdown">
+            <a class="dropdown-toggle">OTHER LINKS<span class="arrow"></span></a>
+            <ul class="submenu">
+              <li><a class="dropdown-item" href="https://www.nlcindia.in/" target="_blank" rel="noopener noreferrer">NLCIL Website</a></li>
+              <li><a class="dropdown-item" href="http://172.16.128.53/" target="_blank" rel="noopener noreferrer">TPS 1</a></li>
+              <li><a class="dropdown-item" href="http://172.16.140.54/TPS1EXP/" target="_blank" rel="noopener noreferrer">TPS I EXP</a></li>
+              <li><a class="dropdown-item" href="http://172.16.164.68/" target="_blank" rel="noopener noreferrer">TPS II</a></li>
+              <li><a class="dropdown-item" href="http://172.16.170.234/" target="_blank" rel="noopener noreferrer">TPS II EXP</a></li>
+              <li><a class="dropdown-item" href="http://172.16.92.52:8080/web/" target="_blank" rel="noopener noreferrer">MINE 1 &amp; 1A</a></li>
+              <li><a class="dropdown-item" href="http://172.18.6.154/" target="_blank" rel="noopener noreferrer">MINE 2</a></li>
+              <li><a class="dropdown-item" href="http://172.16.78.105:9090/ta/mainpage.asp" target="_blank" rel="noopener noreferrer">TA OFFICE</a></li>
+              <li><a class="dropdown-item" href="http://172.16.104.51/" target="_blank" rel="noopener noreferrer">MM COMPLEX</a></li>
+              <li><a class="dropdown-item" href="http://172.16.120.39/hospital/" target="_blank" rel="noopener noreferrer">GENERAL HOSPITAL</a></li>
+              <li><a class="dropdown-item" href="http://nlcintra.nlcindia.com/csr/csr.php" target="_blank" rel="noopener noreferrer">CSR</a></li>
+              <li><a class="dropdown-item" href="http://nlcintra.nlcindia.com/index.php?skip=cmdmsgrep" target="_blank" rel="noopener noreferrer">CORPORATE OFFICE</a></li>
+              <li><a class="dropdown-item" href="http://172.16.78.105:9090/ta/mainpage.asp" target="_blank" rel="noopener noreferrer">TOWNSHIP ADMINISTRATION</a></li>
+              <li><a class="dropdown-item" href="http://ldc.nlcindia.com/tccoordination/libtd/DEFAULT.asp" target="_blank" rel="noopener noreferrer">L&amp;DC Library</a></li>
+            </ul>
+          </li>
+
+          <li><a href="#contact-container">CONTACT US</a></li>
+          <li><a href="https://docs.google.com/document/d/1b1aPCvhGs6FUdbkSNvD3pyn2vra5cnSY/preview" target="_blank" rel="noopener noreferrer">TELEPHONE DIRECTORY</a></li>
+        </ul>
+
+        <div class="menu-toggle" aria-label="Toggle menu" onclick="toggleMobileNav()">☰</div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT SCOPED INSIDE .tc-wrapper -->
+  <main class="tc-wrapper">
+
+    <!-- HERO SECTION -->
+    <section class="tc-hero">
+      <div class="tc-container">
+        <div class="tc-hero-inner">
+          <h1>Tenders &amp; Contracts</h1>
+          <p>
+            Transparent, CVC-compliant procurement and contract governance supporting NLCIL's communication, branding, publishing, and event initiatives.
+          </p>
+          <div class="tc-hero-actions">
+            <a href="#portals" class="tc-btn-outline">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Tender Portals
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: ABOUT TENDERS & CONTRACTS -->
+    <section id="about" class="tc-section tc-section-white">
+      <div class="tc-container">
+        <div class="tc-about-grid">
+          <div class="tc-about-copy">
+            <h2>About Tenders &amp; Contracts</h2>
+            <div class="tc-divider"></div>
+            <p>
+              The Tenders &amp; Contracts cell of the Corporate Communications Department manages end-to-end procurement for NLC India Limited's communication and outreach ecosystem—from tender formulation and GeM/e-Procurement publishing to vendor empanelment and contract execution.
+            </p>
+            <p>
+              Every procurement cycle is guided by institutional accountability, fair competition, and strict adherence to Government of India and Central Vigilance Commission guidelines, ensuring high-quality delivery across publications, exhibitions, media production, and corporate branding.
+            </p>
+          </div>
+
+          <div class="tc-compliance-card">
+            <div class="tc-pillar-row">
+              <div class="tc-pillar-icon"><i class="fa-solid fa-globe"></i></div>
+              <div>
+                <h3>100% E-Procurement &amp; GeM Compliance</h3>
+                <p>End-to-end digital tendering and bid processing through GeM and Central Public Procurement platforms.</p>
+              </div>
+            </div>
+
+            <div class="tc-pillar-row">
+              <div class="tc-pillar-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+              <div>
+                <h3>CVC Guidelines &amp; Fair Competition</h3>
+                <p>Strict alignment with Central Vigilance Commission directives, GFR norms, and equal vendor opportunity.</p>
+              </div>
+            </div>
+
+            <div class="tc-pillar-row">
+              <div class="tc-pillar-icon"><i class="fa-solid fa-file-signature"></i></div>
+              <div>
+                <h3>Transparent Contract Governance</h3>
+                <p>Objective bid evaluation, structured agency empanelment, and milestone-driven contract administration.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: CORE PROCUREMENT PORTFOLIO -->
+    <section id="portfolio" class="tc-section">
+      <div class="tc-container">
+        <div class="tc-section-header">
+          <h2>Core Procurement Portfolio</h2>
+          <div class="tc-divider"></div>
+          <p>Key service domains and contracting categories managed by the Corporate Communications Department.</p>
+        </div>
+
+        <div class="tc-portfolio-grid">
+          <article class="tc-portfolio-card">
+            <div class="tc-card-icon"><i class="fa-solid fa-book-open"></i></div>
+            <h3>Print &amp; Corporate Publications</h3>
+            <p>Offset printing and production contracts for house journals, annual digests, brochures, and coffee table books.</p>
+          </article>
+
+          <article class="tc-portfolio-card">
+            <div class="tc-card-icon"><i class="fa-solid fa-tent"></i></div>
+            <h3>Events, Exhibitions &amp; Stage Setup</h3>
+            <p>Turnkey infrastructure for pavilions, thematic backdrops, mega-event setups, and the annual Neyveli Book Fair.</p>
+          </article>
+
+          <article class="tc-portfolio-card">
+            <div class="tc-card-icon"><i class="fa-solid fa-bullhorn"></i></div>
+            <h3>Outdoor &amp; Hoarding Publicity</h3>
+            <p>Billboards, transit branding, airport and railway display networks, and large-format corporate signage.</p>
+          </article>
+
+          <article class="tc-portfolio-card">
+            <div class="tc-card-icon"><i class="fa-solid fa-film"></i></div>
+            <h3>Audio-Visual &amp; Film Production</h3>
+            <p>Production of corporate films, documentaries, live streaming services, and multi-camera event coverage setups.</p>
+          </article>
+
+          <article class="tc-portfolio-card">
+            <div class="tc-card-icon"><i class="fa-solid fa-tv"></i></div>
+            <h3>Digital Signage &amp; LED Displays</h3>
+            <p>Supply, installation, and maintenance of LED walls, indoor/outdoor digital display networks, and AV hardware.</p>
+          </article>
+
+          <article class="tc-portfolio-card">
+            <div class="tc-card-icon"><i class="fa-solid fa-award"></i></div>
+            <h3>Promotional Branding &amp; Merchandising</h3>
+            <p>Sourcing of corporate gifts, mementos, campaign kits, hospitality collateral, and Neyon mascot installations.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: OFFICIAL TENDER PORTALS (DEDICATED SECTION) -->
+    <section id="portals" class="tc-section tc-section-white">
+      <div class="tc-container">
+        <div class="tc-section-header">
+          <h2>Official Tender Portals</h2>
+          <div class="tc-divider"></div>
+          <p>Access active notices inviting tenders (NITs), corrigenda, and e-bidding platforms directly through official Government and NLCIL portals.</p>
+        </div>
+
+        <div class="tc-portals-grid">
+          <article class="tc-portal-card">
+            <div class="tc-portal-icon"><i class="fa-solid fa-building"></i></div>
+            <h3>NLCIL Official Tenders Portal</h3>
+            <p>View active NITs, corrigenda, empanelment notices, and corporate tender publications hosted on the official NLC India Limited website.</p>
+            <a href="https://procure.nlcindia.in/" target="_blank" rel="noopener noreferrer" class="tc-portal-btn">
+              Visit NLCIL Portal <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </article>
+
+          <article class="tc-portal-card">
+            <div class="tc-portal-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+            <h3>GeM (Government e-Marketplace)</h3>
+            <p>National public procurement portal for transparent bidding and direct procurement of goods and specialized communication services.</p>
+            <a href="https://gem.gov.in/" target="_blank" rel="noopener noreferrer" class="tc-portal-btn">
+              Visit GeM Portal <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: CONTACT US (DEDICATED SEPARATE SECTION) -->
+    <section id="contact-container" class="tc-section">
+      <div class="tc-container">
+        <div class="tc-section-header">
+          <h2>Contact Us</h2>
+          <div class="tc-divider"></div>
+          <p>Reach out to the Tenders &amp; Contracts Cell for official procurement clarifications and departmental correspondence.</p>
+        </div>
+
+        <div class="tc-contact-grid">
+          <div class="tc-contact-card">
+            <div class="tc-contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <h3>Location</h3>
+            <p>
+              Tenders &amp; Contracts Cell,<br>
+              Corporate Communications Department,<br>
+              NLC India Limited, Museum Road, Block-2,<br>
+              Neyveli Township, Tamil Nadu &ndash; 607801
+            </p>
+          </div>
+
+          <div class="tc-contact-card">
+            <div class="tc-contact-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
+            <h3>Email</h3>
+            <p>
+              <p><a href="mailto:tenders.ccd@nlcindia.in">tenders.ccd@nlcindia.in</a></p>
+            <p>Copy to: </p>
+              <a href="mailto:ccd@nlcindia.in">ccd@nlcindia.in</a><br>
+            </p>
+          </div>
+
+          <div class="tc-contact-card">
+            <div class="tc-contact-icon"><i class="fa-solid fa-phone-volume"></i></div>
+            <h3>Landline</h3>
+              <a href="tel:60389">60389</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- EXACT VERBATIM FOOTER -->
+  <footer>
+    <p style="font-weight: 600; font-size: larger;">Follow us on social media</p>
+    <div class="social-media">
+      <a href="https://www.facebook.com/nlcindialtd/" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook"></i></a>
+      <a href="https://in.linkedin.com/in/nlc-india-limited-nlcil-148a53210?trk=public_post_feed-actor-name" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i></a>
+      <a href="https://www.instagram.com/nlcindialtd" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.youtube.com/@NLCIndiaLimited" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube"></i></a>
+      <a href="https://x.com/nlcindialimited" target="_blank" rel="noopener noreferrer"><i class="fab fa-x-twitter"></i></a>
+      <a href="https://www.threads.com/@nlcindialtd" target="_blank" rel="noopener noreferrer"><i class="fab fa-threads"></i></a>
+      <a href="https://whatsapp.com/channel/0029Vb6TTz0FCCobtT1YD617" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i></a>
+    </div>
+    <p>Corporate Communications Department, NLC India Limited,
+Museum Road, Block-2, Neyveli Township, Neyveli, Cuddalore Dt., Tamil Nadu - 607801</p>
+    <p>© 2026 NLCIL Corporate Communications Department</p>
+  </footer>
+
+  <!-- Global Mobile Navigation Script -->
+  <script src="script.js"></script>
+</body>
+</html>

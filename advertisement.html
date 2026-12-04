@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- CRITICAL: External Stylesheet for global styles, Header, and Footer -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Fonts and Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+  <title>NLC India Limited | Advertisements & Sponsorships</title>
+
+  <style>
+    /* ==========================================================================
+       SCOPED CSS FOR MAIN CONTENT ONLY
+       All custom styles are scoped under .ads-wrapper to avoid clashing with style.css
+       ========================================================================== */
+    
+    .ads-wrapper {
+      --ads-navy: #002b49;
+      --ads-blue: #1e3a8a;
+      --ads-accent: #0284c7;
+      --ads-gold: #f59e0b;
+      --ads-bg: #f8fafc;
+      --ads-text: #0f172a;
+      --ads-muted: #64748b;
+      --ads-border: #e2e8f0;
+      
+      --ads-shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+      --ads-shadow-md: 0 10px 30px -5px rgba(0, 43, 73, 0.08);
+      --ads-shadow-lg: 0 20px 40px -10px rgba(0, 43, 73, 0.12);
+      
+      --ads-transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      
+      font-family: 'Poppins', sans-serif;
+      color: var(--ads-text);
+      background-color: var(--ads-bg);
+      line-height: 1.6;
+    }
+
+    .ads-wrapper .ads-container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Typography scoped */
+    .ads-wrapper h1, 
+    .ads-wrapper h2, 
+    .ads-wrapper h3, 
+    .ads-wrapper h4 {
+      color: var(--ads-navy);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-top: 0;
+    }
+    
+    .ads-wrapper .ads-section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    
+    .ads-wrapper .ads-section-header h2 {
+      font-size: 2.5rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      position: relative;
+      display: inline-block;
+    }
+    
+    .ads-wrapper .ads-section-header h2::after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 4px;
+      background: var(--ads-gold);
+      border-radius: 4px;
+    }
+    
+    .ads-wrapper .ads-section-header p {
+      color: var(--ads-muted);
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin: 0 auto;
+      margin-top: 24px;
+    }
+
+    /* Hero Section */
+    .ads-wrapper .ads-hero {
+      position: relative;
+      background: linear-gradient(135deg, var(--ads-navy) 0%, var(--ads-blue) 100%);
+      padding: 110px 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .ads-wrapper .ads-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('images/AdvertisementsSponsorships_bg.jpg') center/cover;
+      opacity: 0.15;
+      mix-blend-mode: overlay;
+    }
+
+    .ads-wrapper .ads-hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .ads-wrapper .ads-hero-tag {
+      display: inline-block;
+      padding: 6px 18px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 30px;
+      color: var(--ads-gold);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .ads-wrapper .ads-hero h1 {
+      font-size: 3.5rem;
+      color: #ffffff;
+      margin-bottom: 24px;
+      letter-spacing: -0.03em;
+    }
+
+    .ads-wrapper .ads-hero p {
+      font-size: 1.15rem;
+      color: #cbd5e1;
+      font-weight: 300;
+      margin-bottom: 0;
+      line-height: 1.7;
+    }
+
+    /* About Section */
+    .ads-wrapper .ads-about-section {
+      padding: 100px 0;
+      background: #ffffff;
+    }
+
+    .ads-wrapper .ads-about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .ads-wrapper .ads-about-content h3 {
+      font-size: 2rem;
+      margin-bottom: 24px;
+    }
+
+    .ads-wrapper .ads-about-content p {
+      color: var(--ads-muted);
+      font-size: 1.05rem;
+      margin-bottom: 20px;
+      line-height: 1.8;
+    }
+    
+    .ads-wrapper .ads-about-features {
+      margin-top: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    
+    .ads-wrapper .ads-feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    
+    .ads-wrapper .ads-feature-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background: var(--ads-bg);
+      color: var(--ads-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+      box-shadow: var(--ads-shadow-sm);
+    }
+    
+    .ads-wrapper .ads-feature-text h4 {
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+    
+    .ads-wrapper .ads-feature-text p {
+      font-size: 0.95rem;
+      margin-bottom: 0;
+    }
+
+    .ads-wrapper .ads-about-image {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--ads-shadow-lg);
+    }
+    
+    .ads-wrapper .ads-about-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transform: scale(1.02);
+      transition: var(--ads-transition);
+    }
+    
+    .ads-wrapper .ads-about-image:hover img {
+      transform: scale(1.05);
+    }
+
+    /* Gallery / Portfolio Section */
+    .ads-wrapper .ads-gallery-section {
+      padding: 100px 0;
+      background: var(--ads-bg);
+    }
+
+    .ads-wrapper .ads-portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+    }
+
+    .ads-wrapper .ads-portfolio-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: var(--ads-shadow-md);
+      cursor: pointer;
+    }
+
+    .ads-wrapper .ads-portfolio-img {
+      position: relative;
+      width: 100%;
+      height: 350px;
+      overflow: hidden;
+    }
+
+    .ads-wrapper .ads-portfolio-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .ads-wrapper .ads-portfolio-card:hover .ads-portfolio-img img {
+      transform: scale(1.08);
+    }
+    
+    .ads-wrapper .ads-portfolio-category {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--ads-navy);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      z-index: 10;
+      box-shadow: var(--ads-shadow-sm);
+    }
+
+    .ads-wrapper .ads-portfolio-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 43, 73, 0.95) 0%, rgba(0, 43, 73, 0.4) 50%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 35px 30px;
+      opacity: 0;
+      transition: var(--ads-transition);
+      z-index: 5;
+    }
+
+    .ads-wrapper .ads-portfolio-card:hover .ads-portfolio-overlay {
+      opacity: 1;
+    }
+
+    .ads-wrapper .ads-portfolio-overlay h4 {
+      color: #ffffff;
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      transform: translateY(20px);
+      transition: var(--ads-transition);
+      transition-delay: 0.1s;
+    }
+
+    .ads-wrapper .ads-portfolio-overlay p {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      transform: translateY(20px);
+      transition: var(--ads-transition);
+      transition-delay: 0.15s;
+      margin-bottom: 0;
+    }
+
+    .ads-wrapper .ads-portfolio-card:hover .ads-portfolio-overlay h4,
+    .ads-wrapper .ads-portfolio-card:hover .ads-portfolio-overlay p {
+      transform: translateY(0);
+    }
+
+    /* Contact Section (Glassmorphism Cards) */
+    .ads-wrapper .ads-contact-section {
+      padding: 100px 0;
+      background: #ffffff;
+      position: relative;
+    }
+
+    .ads-wrapper .ads-contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .ads-wrapper .ads-contact-card {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--ads-border);
+      border-radius: 20px;
+      padding: 40px 30px;
+      text-align: center;
+      box-shadow: var(--ads-shadow-md);
+      transition: var(--ads-transition);
+    }
+
+    .ads-wrapper .ads-contact-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--ads-shadow-lg);
+      border-color: rgba(2, 132, 199, 0.2);
+    }
+
+    .ads-wrapper .ads-contact-icon {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, var(--ads-bg) 0%, #e2e8f0 100%);
+      color: var(--ads-blue);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin: 0 auto 24px;
+      box-shadow: inset 0 2px 4px rgba(255,255,255,0.8), var(--ads-shadow-sm);
+      transition: var(--ads-transition);
+    }
+    
+    .ads-wrapper .ads-contact-card:hover .ads-contact-icon {
+      background: var(--ads-blue);
+      color: #ffffff;
+    }
+
+    .ads-wrapper .ads-contact-card h4 {
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+    }
+
+    .ads-wrapper .ads-contact-card p, 
+    .ads-wrapper .ads-contact-card a {
+      color: var(--ads-muted);
+      font-size: 1rem;
+      line-height: 1.6;
+      text-decoration: none;
+      transition: color 0.2s;
+      margin-bottom: 0;
+    }
+    
+    .ads-wrapper .ads-contact-card a:hover {
+      color: var(--ads-accent);
+    }
+
+    /* Responsive adjustments for ads-wrapper */
+    @media (max-width: 1024px) {
+      .ads-wrapper .ads-hero h1 { font-size: 2.8rem; }
+      .ads-wrapper .ads-about-grid { gap: 40px; }
+      .ads-wrapper .ads-contact-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 850px) {
+      .ads-wrapper .ads-about-grid { grid-template-columns: 1fr; }
+      .ads-wrapper .ads-about-image { order: -1; }
+      .ads-wrapper .ads-portfolio-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .ads-wrapper .ads-hero { padding: 80px 0; }
+      .ads-wrapper .ads-hero h1 { font-size: 2.2rem; }
+      .ads-wrapper .ads-contact-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 576px) {
+      .ads-wrapper .ads-section-header h2 { font-size: 2rem; }
+      .ads-wrapper .ads-hero p { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- EXACT HEADER FROM GUEST-HOUSE.HTML (Relies on style.css) -->
+  <header>
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">
+          <img src="images/logo1.png" loading="lazy" decoding="async" alt="NLC Logo" class="logoimg">
+          <div class="brand-text">
+            <h1 class="p1">
+              NLC India Limited
+              <span class="p2">('Navratna' - Government of India Enterprise)</span>
+            </h1>
+            <p class="p3">CORPORATE COMMUNICATIONS DEPARTMENT</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="navbar">
+      <div class="container navbar-inner">
+        <ul class="nav-links">
+          <li><a href="index.php#portrait-slider">HOME</a></li>
+          <li><a href="#about">ABOUT</a></li>
+
+          <li class="dropdown">
+            <a href="index.php#services" class="dropdown-toggle">DIVISIONS<span class="arrow"></span></a>
+            <ul class="submenu">
+              <li><a href="advertisement.html">Advertisements &amp; Sponsorships</a></li>
+              <li><a href="electronic-media.html">Electronic Media</a></li>
+              <li><a href="events-exhibitions.html">Events &amp; Exhibitions</a></li>
+              <li><a href="guest-house.html">Guest Houses</a></li>
+              <li><a href="http://hrapps.nlcindia.com/holidayhomes/index.cfm">Holiday Homes</a></li>
+              <li><a href="industrial-visit.html">Industrial Visits</a></li>
+              <li><a href="photo-videography.html">Photography and Videography</a></li>
+              <li><a href="print-media.html">Print Media</a></li>
+              <li><a href="tender-contracts.html">Tenders</a></li>
+            </ul>
+          </li>
+
+          <li class="dropdown">
+            <a class="dropdown-toggle">QUICK LINKS &amp; DOWNLOADS<span class="arrow"></span></a>
+            <ul class="submenu">
+              <li><a href="logos.html" target="_new">NLCIL SUBSIDIARIES LOGOS</a></li>
+              <li><a href="images/logo.png" target="_new">NLCIL LOGO</a></li>
+              <li><a href="images/NLCIL_Special_logo 70 Years.png" target="_new">NLCIL 70<sup>th</sup> YEAR LOGO</a></li>
+              <li><a href="images/Lion_Mascot.png" target="_new">NLCIL NEYON MASCOT</a></li>
+              <li><a href="images/NLCIL-CorporateIdentity Manual.pdf" target="_new">NLCIL CORPORATE IDENTITY MANUAL</a></li>
+              <li><a href="images/Social media QR.png" target="_new">NLCIL SOCIAL MEDIA QR</a></li>
+              <li><a href="images/Vision Mission.jpeg" target="_new">NLCIL VISION MISSION</a></li>
+              <li><a href="images/Core Values English.jpeg" target="_new">NLCIL CORE VALUES</a></li>
+              <li><a href="https://drive.google.com/file/d/1DWem-NMva3W9RwPB_Ec2r1c06kmfD0zs/view?pli=1" target="_blank">NLCIL THEME SONG</a></li>
+            </ul>
+          </li>
+
+          <li class="dropdown">
+            <a class="dropdown-toggle">OTHER LINKS<span class="arrow"></span></a>
+            <ul class="submenu">
+              <li><a class="dropdown-item" href="https://www.nlcindia.in/" target="_blank" rel="noopener noreferrer">NLCIL Website</a></li>
+              <li><a class="dropdown-item" href="http://172.16.128.53/" target="_blank" rel="noopener noreferrer">TPS 1</a></li>
+              <li><a class="dropdown-item" href="http://172.16.140.54/TPS1EXP/" target="_blank" rel="noopener noreferrer">TPS I EXP</a></li>
+              <li><a class="dropdown-item" href="http://172.16.164.68/" target="_blank" rel="noopener noreferrer">TPS II</a></li>
+              <li><a class="dropdown-item" href="http://172.16.170.234/" target="_blank" rel="noopener noreferrer">TPS II EXP</a></li>
+              <li><a class="dropdown-item" href="http://172.16.92.52:8080/web/" target="_blank" rel="noopener noreferrer">MINE 1 &amp; 1A</a></li>
+              <li><a class="dropdown-item" href="http://172.18.6.154/" target="_blank" rel="noopener noreferrer">MINE 2</a></li>
+              <li><a class="dropdown-item" href="http://172.16.78.105:9090/ta/mainpage.asp" target="_blank" rel="noopener noreferrer">TA OFFICE</a></li>
+              <li><a class="dropdown-item" href="http://172.16.104.51/" target="_blank" rel="noopener noreferrer">MM COMPLEX</a></li>
+              <li><a class="dropdown-item" href="http://172.16.120.39/hospital/" target="_blank" rel="noopener noreferrer">GENERAL HOSPITAL</a></li>
+              <li><a class="dropdown-item" href="http://nlcintra.nlcindia.com/csr/csr.php" target="_blank" rel="noopener noreferrer">CSR</a></li>
+              <li><a class="dropdown-item" href="http://nlcintra.nlcindia.com/index.php?skip=cmdmsgrep" target="_blank" rel="noopener noreferrer">CORPORATE OFFICE</a></li>
+              <li><a class="dropdown-item" href="http://172.16.78.105:9090/ta/mainpage.asp" target="_blank" rel="noopener noreferrer">TOWNSHIP ADMINISTRATION</a></li>
+              <li><a class="dropdown-item" href="http://ldc.nlcindia.com/tccoordination/libtd/DEFAULT.asp" target="_blank" rel="noopener noreferrer">L&amp;DC Library</a></li>
+            </ul>
+          </li>
+
+          <li><a href="#contact-container">CONTACT US</a></li>
+          <li><a href="https://docs.google.com/document/d/1b1aPCvhGs6FUdbkSNvD3pyn2vra5cnSY/preview" target="_blank" rel="noopener noreferrer">TELEPHONE DIRECTORY</a></li>
+        </ul>
+
+        <div class="menu-toggle" aria-label="Toggle menu" onclick="toggleMobileNav()">☰</div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- CUSTOM MAIN CONTENT SCOPED TO .ads-wrapper -->
+  <main class="ads-wrapper">
+    
+    <!-- Hero Section -->
+    <section class="ads-hero">
+      <div class="ads-container">
+        <div class="ads-hero-content">
+          <h1>Advertisements & Sponsorships</h1>
+          <p>Empowering brand synergy and corporate outreach. Discover how NLC India Limited strategically aligns with media platforms, national events, and publishing houses to communicate our vision to the world.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="ads-about-section">
+      <div class="ads-container">
+        <div class="ads-about-grid">
+          <div class="ads-about-content">
+            <h3>Strategic Brand Outreach</h3>
+            <p>At NLC India Limited, our Advertising and Sponsorship initiatives are crafted to reinforce our standing as a 'Navratna' Enterprise. The Corporate Communications Department meticulously selects media channels and event partnerships that echo our core values of sustainability, innovation, and national growth.</p>
+            <p>We are the architects of NLCIL's brand reputation. From nationwide print campaigns in top-tier financial dailies to title sponsorships of cultural and educational exhibitions, we ensure maximum visibility, stakeholder engagement, and positive corporate resonance across India.</p>
+            
+            <div class="ads-about-features">
+              <div class="ads-feature-item">
+                <div class="ads-feature-icon"><i class="fa-solid fa-bullhorn"></i></div>
+                <div class="ads-feature-text">
+                  <h4>Media Advertising Strategy</h4>
+                  <p>Targeted placements in leading national & regional publications, amplifying corporate milestones and statutory releases.</p>
+                </div>
+              </div>
+              <div class="ads-feature-item">
+                <div class="ads-feature-icon"><i class="fa-solid fa-handshake"></i></div>
+                <div class="ads-feature-text">
+                  <h4>Corporate Sponsorships</h4>
+                  <p>Strategic partnerships with premier industry summits, cultural festivals, and high-impact CSR events.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="ads-about-image">
+            <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Corporate Brand Strategy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery / Portfolio Section -->
+    <section id="gallery" class="ads-gallery-section">
+      <div class="ads-container">
+        <div class="ads-section-header">
+          <h2>Our Portfolio</h2>
+          <p>A curated showcase of our recent high-impact advertising campaigns, strategic event sponsorships, and award-winning corporate initiatives.</p>
+        </div>
+
+        <div class="ads-portfolio-grid">
+          
+          <!-- Card 1: Platinum Jubilee Branding -->
+          <article class="ads-portfolio-card">
+            <div class="ads-portfolio-category">Brand Milestone</div>
+            <div class="ads-portfolio-img">
+              <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Platinum Jubilee Branding">
+            </div>
+            <div class="ads-portfolio-overlay">
+              <h4>Platinum Jubilee Branding</h4>
+              <p>Comprehensive design and rollout of the 70th Anniversary Special Logo and brand assets across all nationwide media, celebrating seven decades of energy excellence.</p>
+            </div>
+          </article>
+
+          <!-- Card 2: Public Awareness Campaigns -->
+          <article class="ads-portfolio-card">
+            <div class="ads-portfolio-category">National Campaign</div>
+            <div class="ads-portfolio-img">
+              <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Public Awareness Campaigns">
+            </div>
+            <div class="ads-portfolio-overlay">
+              <h4>Public Awareness Campaigns</h4>
+              <p>Spearheading the Vigilance Awareness Week 'Probity for Prosperity' drive through high-visibility print, digital, and outdoor advertising initiatives.</p>
+            </div>
+          </article>
+
+          <!-- Card 3: Corporate Publications -->
+          <article class="ads-portfolio-card">
+            <div class="ads-portfolio-category">Publishing</div>
+            <div class="ads-portfolio-img">
+              <img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Corporate Publications">
+            </div>
+            <div class="ads-portfolio-overlay">
+              <h4>Corporate Publications</h4>
+              <p>Designing and publishing the PRSI National Award-winning monthly E-Newsletters, maintaining robust stakeholder communication and internal branding.</p>
+            </div>
+          </article>
+
+          <!-- Card 4: Event Sponsorships -->
+          <article class="ads-portfolio-card">
+            <div class="ads-portfolio-category">Sponsorships</div>
+            <div class="ads-portfolio-img">
+              <img src="https://images.unsplash.com/photo-1492539161849-b2b18e79c85f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Event Sponsorships">
+            </div>
+            <div class="ads-portfolio-overlay">
+              <h4>Event Sponsorships</h4>
+              <p>Strategic financial and branding support for premier national-level exhibitions, energy conclaves, and prominent cultural hubs like the Neyveli Book Fair.</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact-container" class="ads-contact-section">
+      <div class="ads-container">
+        <div class="ads-section-header">
+          <h2>Contact Us</h2>
+          <p>For official inquiries regarding media partnerships, advertising rates, and corporate sponsorships, please reach out to our communications desk.</p>
+        </div>
+
+        <div class="ads-contact-grid">
+          
+          <div class="ads-contact-card">
+            <div class="ads-contact-icon">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <h4>Location</h4>
+            <p>Corporate Communications Department, NLC India Limited,
+Museum Road, Block-2, Neyveli Township, Neyveli, Cuddalore Dt., Tamil Nadu - 607801</p>
+          </div>
+
+          <div class="ads-contact-card">
+            <div class="ads-contact-icon">
+              <i class="fa-solid fa-envelope"></i>
+            </div>
+            <h4>Email</h4>
+            <a href="mailto:publicity.ccd@nlcindia.in">publicity.ccd@nlcindia.in</a></p>
+            <p>Copy to: </p>
+              <a href="mailto:ccd@nlcindia.in">ccd@nlcindia.in</a>
+          </div>
+
+          <div class="ads-contact-card">
+            <div class="ads-contact-icon">
+              <i class="fa-solid fa-phone"></i>
+            </div>
+            <h4>Landline</h4>
+            <a href="tel:60323">60323</a><br>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- EXACT FOOTER FROM GUEST-HOUSE.HTML (Relies on style.css) -->
+  <footer>
+    <p style="font-weight: 600; font-size: larger;">Follow us on social media</p>
+    <div class="social-media">
+      <a href="https://www.facebook.com/nlcindialtd/" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook"></i></a>
+      <a href="https://in.linkedin.com/in/nlc-india-limited-nlcil-148a53210?trk=public_post_feed-actor-name" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i></a>
+      <a href="https://www.instagram.com/nlcindialtd" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.youtube.com/@NLCIndiaLimited" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube"></i></a>
+      <a href="https://x.com/nlcindialimited" target="_blank" rel="noopener noreferrer"><i class="fab fa-x-twitter"></i></a>
+      <a href="https://www.threads.com/@nlcindialtd" target="_blank" rel="noopener noreferrer"><i class="fab fa-threads"></i></a>
+      <a href="https://whatsapp.com/channel/0029Vb6TTz0FCCobtT1YD617" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i></a>
+    </div>
+    <p>Corporate Communications Department, NLC India Limited,
+Museum Road, Block-2, Neyveli Township, Neyveli, Cuddalore Dt., Tamil Nadu - 607801</p>
+    <p>© 2026 NLCIL Corporate Communications Department</p>
+  </footer>
+
+  <!-- CRITICAL: External script file for mobile menu behavior -->
+  <script src="script.js"></script>
+</body>
+</html>

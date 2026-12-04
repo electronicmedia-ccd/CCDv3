@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- CRITICAL: External Stylesheet for global styles, Header, and Footer -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Google Fonts: Poppins & Font Awesome 6.5.0 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <title>NLC India Limited | Print Media</title>
+  <link rel="icon" type="image/png" href="images/logo2.png">
+
+  <style>
+    /* Smooth scrolling for internal section links */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* ==========================================================================
+       SCOPED GOVERNMENT / NAVRATNA PSU DESIGN SYSTEM (.pm-wrapper)
+       Strictly isolated from global style.css (<header>, <nav>, <footer>)
+       ========================================================================== */
+    .pm-wrapper,
+    .pm-wrapper *,
+    .pm-wrapper *::before,
+    .pm-wrapper *::after {
+      box-sizing: border-box;
+    }
+
+    .pm-wrapper {
+      --pm-navy: #002b49;
+      --pm-blue: #1e3a8a;
+      --pm-gold: #d97706;
+      --pm-amber: #f59e0b;
+      --pm-white: #ffffff;
+      --pm-slate-50: #f8fafc;
+      --pm-slate-100: #f1f5f9;
+      --pm-border: #cbd5e1;
+      --pm-border-light: #e2e8f0;
+      --pm-text: #1e293b;
+      --pm-muted: #475569;
+      --pm-shadow: 0 2px 6px rgba(0, 43, 73, 0.06);
+      --pm-shadow-hover: 0 6px 14px rgba(0, 43, 73, 0.1);
+
+      font-family: 'Poppins', sans-serif;
+      color: var(--pm-text);
+      background-color: var(--pm-slate-50);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    .pm-wrapper .pm-container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Section Spacing & Alternating Backgrounds */
+    .pm-wrapper .pm-section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--pm-border-light);
+    }
+
+    .pm-wrapper .pm-bg-white {
+      background-color: var(--pm-white);
+    }
+
+    .pm-wrapper .pm-bg-slate {
+      background-color: var(--pm-slate-50);
+    }
+
+    /* Left-Aligned Official Section Headings */
+    .pm-wrapper .pm-section-head {
+      margin-bottom: 32px;
+      text-align: left;
+    }
+
+    .pm-wrapper .pm-kicker {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--pm-gold);
+      margin-bottom: 6px;
+    }
+
+    .pm-wrapper .pm-section-head h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--pm-navy);
+      margin: 0 0 10px;
+      line-height: 1.25;
+    }
+
+    .pm-wrapper .pm-title-rule {
+      width: 64px;
+      height: 3px;
+      background-color: var(--pm-gold);
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .pm-wrapper .pm-title-rule::after {
+      content: "";
+      position: absolute;
+      left: 64px;
+      top: 0;
+      width: 36px;
+      height: 3px;
+      background-color: var(--pm-navy);
+    }
+
+    .pm-wrapper .pm-section-head p {
+      font-size: 0.94rem;
+      color: var(--pm-muted);
+      margin: 0;
+      max-width: 780px;
+    }
+
+    /* ==========================================================================
+       1. OFFICIAL BREADCRUMB BAR
+       ========================================================================== */
+    .pm-wrapper .pm-breadcrumb-bar {
+      background-color: var(--pm-slate-100);
+      border-bottom: 1px solid var(--pm-border);
+      padding: 10px 0;
+      font-size: 0.82rem;
+    }
+
+    .pm-wrapper .pm-breadcrumb-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pm-wrapper .pm-breadcrumb-list {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      color: var(--pm-muted);
+    }
+
+    .pm-wrapper .pm-breadcrumb-list a {
+      color: var(--pm-navy);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .pm-wrapper .pm-breadcrumb-list a:hover {
+      color: var(--pm-gold);
+      text-decoration: underline;
+    }
+
+    .pm-wrapper .pm-breadcrumb-sep {
+      color: #94a3b8;
+      font-size: 0.72rem;
+    }
+
+    .pm-wrapper .pm-breadcrumb-current {
+      color: var(--pm-muted);
+      font-weight: 600;
+    }
+
+    .pm-wrapper .pm-dept-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--pm-navy);
+      background-color: var(--pm-white);
+      border: 1px solid var(--pm-border);
+      padding: 3px 10px;
+      border-radius: 4px;
+    }
+
+    /* ==========================================================================
+       2. FORMAL INSTITUTIONAL BANNER (HERO)
+       ========================================================================== */
+    .pm-wrapper .pm-hero {
+      position: relative;
+      background: linear-gradient(135deg, #002b49 0%, #1e3a8a 100%);
+      color: var(--pm-white);
+      padding: 48px 0;
+      border-bottom: 4px solid var(--pm-gold);
+      overflow: hidden;
+    }
+
+    .pm-wrapper .pm-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+
+    .pm-wrapper .pm-hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+      text-align: left;
+    }
+
+    .pm-wrapper .pm-hero-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: #fde68a;
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      padding: 5px 12px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+    }
+
+    .pm-wrapper .pm-hero h1 {
+      font-size: 2.35rem;
+      font-weight: 700;
+      color: var(--pm-white);
+      margin: 0 0 12px;
+      line-height: 1.2;
+    }
+
+    .pm-wrapper .pm-hero p {
+      font-size: 0.98rem;
+      color: #e2e8f0;
+      margin: 0 0 24px;
+      line-height: 1.7;
+    }
+
+    .pm-wrapper .pm-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .pm-wrapper .pm-btn-gold {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--pm-gold);
+      color: var(--pm-white);
+      border: 1px solid var(--pm-gold);
+      padding: 10px 20px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .pm-wrapper .pm-btn-gold:hover {
+      background-color: #b45309;
+      border-color: #b45309;
+    }
+
+    .pm-wrapper .pm-btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: transparent;
+      color: var(--pm-white);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      padding: 10px 20px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .pm-wrapper .pm-btn-outline:hover {
+      background-color: var(--pm-white);
+      color: var(--pm-navy);
+    }
+
+    /* ==========================================================================
+       3. INSTITUTIONAL SNAPSHOT STRIP (4-COLUMN BORDERED WHITE STRIP)
+       ========================================================================== */
+    .pm-wrapper .pm-snapshot-strip {
+      background-color: var(--pm-white);
+      border-bottom: 1px solid var(--pm-border);
+    }
+
+    .pm-wrapper .pm-snapshot-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .pm-wrapper .pm-snapshot-item {
+      padding: 20px 18px;
+      border-right: 1px solid var(--pm-border-light);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .pm-wrapper .pm-snapshot-item:last-child {
+      border-right: none;
+    }
+
+    .pm-wrapper .pm-snapshot-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 4px;
+      background-color: var(--pm-slate-100);
+      border: 1px solid var(--pm-border);
+      color: var(--pm-navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .pm-wrapper .pm-snapshot-val {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--pm-navy);
+      line-height: 1.2;
+    }
+
+    .pm-wrapper .pm-snapshot-lbl {
+      font-size: 0.78rem;
+      color: var(--pm-muted);
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       4. ABOUT THE PRINT MEDIA SECTION (60% / 40% LAYOUT)
+       ========================================================================== */
+    .pm-wrapper .pm-about-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .pm-wrapper .pm-about-text p {
+      font-size: 0.95rem;
+      color: var(--pm-text);
+      margin: 0 0 16px;
+      text-align: justify;
+    }
+
+    .pm-wrapper .pm-about-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .pm-wrapper .pm-mandate-box {
+      background-color: var(--pm-slate-50);
+      border: 1px solid var(--pm-border);
+      border-left: 4px solid var(--pm-navy);
+      border-radius: 4px;
+      padding: 24px 22px;
+      box-shadow: var(--pm-shadow);
+    }
+
+    .pm-wrapper .pm-mandate-box h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--pm-navy);
+      margin: 0 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--pm-border-light);
+    }
+
+    .pm-wrapper .pm-mandate-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .pm-wrapper .pm-mandate-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--pm-text);
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    .pm-wrapper .pm-mandate-list li i {
+      color: var(--pm-gold);
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       5. FUNCTIONAL CELLS & OPERATIONAL STRUCTURE (3-COLUMN GRID)
+       ========================================================================== */
+    .pm-wrapper .pm-cells-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .pm-wrapper .pm-cell-card {
+      background-color: var(--pm-white);
+      border: 1px solid var(--pm-border);
+      border-top: 3px solid var(--pm-navy);
+      border-radius: 6px;
+      padding: 24px;
+      box-shadow: var(--pm-shadow);
+      transition: box-shadow 0.2s ease, border-top-color 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pm-wrapper .pm-cell-card:hover {
+      box-shadow: var(--pm-shadow-hover);
+      border-top-color: var(--pm-gold);
+    }
+
+    .pm-wrapper .pm-cell-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 4px;
+      background-color: var(--pm-navy);
+      color: var(--pm-amber);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      margin-bottom: 16px;
+    }
+
+    .pm-wrapper .pm-cell-card h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--pm-navy);
+      margin: 0 0 8px;
+    }
+
+    .pm-wrapper .pm-cell-desc {
+      font-size: 0.87rem;
+      color: var(--pm-muted);
+      margin: 0 0 16px;
+      line-height: 1.55;
+    }
+
+    .pm-wrapper .pm-cell-list {
+      list-style: none;
+      margin: auto 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--pm-border-light);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pm-wrapper .pm-cell-list li {
+      font-size: 0.84rem;
+      color: var(--pm-text);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.45;
+    }
+
+    .pm-wrapper .pm-cell-list li::before {
+      content: "▪";
+      color: var(--pm-gold);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       6. FLAGSHIP PUBLICATIONS & PRINT PORTFOLIO (2x2 GRID)
+       ========================================================================== */
+    .pm-wrapper .pm-pub-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .pm-wrapper .pm-pub-card {
+      background-color: var(--pm-white);
+      border: 1px solid var(--pm-border);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: var(--pm-shadow);
+      transition: box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pm-wrapper .pm-pub-card:hover {
+      box-shadow: var(--pm-shadow-hover);
+    }
+
+    .pm-wrapper .pm-pub-media {
+      position: relative;
+      width: 100%;
+      height: 200px;
+      background-color: var(--pm-navy);
+      overflow: hidden;
+    }
+
+    .pm-wrapper .pm-pub-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pm-wrapper .pm-pub-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 43, 73, 0.65) 0%, rgba(0, 43, 73, 0.1) 60%);
+      pointer-events: none;
+    }
+
+    .pm-wrapper .pm-pub-cat {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      background-color: var(--pm-navy);
+      color: var(--pm-white);
+      border-left: 3px solid var(--pm-amber);
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-radius: 2px;
+    }
+
+    .pm-wrapper .pm-pub-body {
+      padding: 20px 22px;
+      flex: 1;
+    }
+
+    .pm-wrapper .pm-pub-body h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--pm-navy);
+      margin: 0 0 8px;
+    }
+
+    .pm-wrapper .pm-pub-body p {
+      font-size: 0.88rem;
+      color: var(--pm-muted);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .pm-wrapper .pm-pub-meta {
+      background-color: var(--pm-slate-100);
+      border-top: 1px solid var(--pm-border-light);
+      padding: 10px 22px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--pm-navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pm-wrapper .pm-pub-meta i {
+      color: var(--pm-gold);
+    }
+
+    /* ==========================================================================
+       7. STANDARD PUBLICATION & PRINT WORKFLOW (OFFICIAL GOVERNMENT TABLE)
+       ========================================================================== */
+    .pm-wrapper .pm-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background-color: var(--pm-white);
+      border: 1px solid var(--pm-border);
+      border-radius: 6px;
+      box-shadow: var(--pm-shadow);
+    }
+
+    .pm-wrapper .pm-sop-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+
+    .pm-wrapper .pm-sop-table thead th {
+      background-color: var(--pm-navy);
+      color: var(--pm-white);
+      font-weight: 600;
+      padding: 14px 16px;
+      border-bottom: 3px solid var(--pm-gold);
+      white-space: nowrap;
+    }
+
+    .pm-wrapper .pm-sop-table tbody td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--pm-border-light);
+      color: var(--pm-text);
+      vertical-align: top;
+    }
+
+    .pm-wrapper .pm-sop-table tbody tr:nth-child(even) {
+      background-color: var(--pm-slate-50);
+    }
+
+    .pm-wrapper .pm-sop-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .pm-wrapper .pm-stage-badge {
+      display: inline-block;
+      background-color: var(--pm-slate-100);
+      border: 1px solid var(--pm-border);
+      color: var(--pm-navy);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       8. CONTACT US SECTION (3 CRISP BORDERED CARDS, FORM-FREE)
+       ========================================================================== */
+    .pm-wrapper .pm-contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .pm-wrapper .pm-contact-card {
+      background-color: var(--pm-white);
+      border: 1px solid var(--pm-border);
+      border-left: 4px solid var(--pm-navy);
+      border-radius: 6px;
+      padding: 24px;
+      box-shadow: var(--pm-shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pm-wrapper .pm-contact-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--pm-border-light);
+    }
+
+    .pm-wrapper .pm-contact-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 4px;
+      background-color: var(--pm-slate-100);
+      border: 1px solid var(--pm-border);
+      color: var(--pm-navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .pm-wrapper .pm-contact-head h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--pm-navy);
+      margin: 0;
+    }
+
+    .pm-wrapper .pm-contact-card p {
+      font-size: 0.88rem;
+      color: var(--pm-muted);
+      margin: 0;
+      line-height: 1.7;
+    }
+
+    .pm-wrapper .pm-contact-card strong {
+      color: var(--pm-text);
+    }
+
+    .pm-wrapper .pm-contact-card a {
+      color: var(--pm-blue);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .pm-wrapper .pm-contact-card a:hover {
+      color: var(--pm-gold);
+      text-decoration: underline;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 992px) {
+      .pm-wrapper .pm-snapshot-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .pm-wrapper .pm-snapshot-item:nth-child(2) {
+        border-right: none;
+      }
+      .pm-wrapper .pm-snapshot-item:nth-child(1),
+      .pm-wrapper .pm-snapshot-item:nth-child(2) {
+        border-bottom: 1px solid var(--pm-border-light);
+      }
+      .pm-wrapper .pm-about-grid {
+        grid-template-columns: 1fr;
+      }
+      .pm-wrapper .pm-cells-grid,
+      .pm-wrapper .pm-contact-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .pm-wrapper .pm-section {
+        padding: 40px 0;
+      }
+      .pm-wrapper .pm-hero {
+        padding: 36px 0;
+      }
+      .pm-wrapper .pm-hero h1 {
+        font-size: 1.85rem;
+      }
+      .pm-wrapper .pm-section-head h2 {
+        font-size: 1.45rem;
+      }
+      .pm-wrapper .pm-snapshot-grid,
+      .pm-wrapper .pm-cells-grid,
+      .pm-wrapper .pm-pub-grid,
+      .pm-wrapper .pm-contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .pm-wrapper .pm-snapshot-item {
+        border-right: none;
+        border-bottom: 1px solid var(--pm-border-light);
+      }
+      .pm-wrapper .pm-snapshot-item:last-child {
+        border-bottom: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- EXACT HEADER VERBATIM FROM PRINT-MEDIA_2.HTML -->
+  <header>
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">
+          <img src="images/logo1.png" loading="lazy" decoding="async" alt="NLC Logo" class="logoimg">
+          <div class="brand-text">
+            <h1 class="p1">
+              NLC India Limited
+              <span class="p2">('Navratna' - Government of India Enterprise)</span>
+            </h1>
+            <p class="p3">CORPORATE COMMUNICATIONS DEPARTMENT</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="navbar">
+      <div class="container navbar-inner">
+        <ul class="nav-links">
+          <li><a href="index.html#portrait-slider">HOME</a></li>
+          <li><a href="index.html#about">ABOUT</a></li>
+
+          <li class="dropdown">
+            <a href="index.html#services" class="dropdown-toggle">DIVISIONS<span class="arrow"></span></a>
+            <ul class="submenu">
+              <li><a href="advertisement.html">Advertisements &amp; Sponsorships</a></li>
+              <li><a href="electronic-media.html">Electronic Media</a></li>
+              <li><a href="events-exhibitions.html">Events &amp; Exhibitions</a></li>
+              <li><a href="guest-house.html">Guest Houses</a></li>
+              <li><a href="http://hrapps.nlcindia.com/holidayhomes/index.cfm">Holiday Homes</a></li>
+              <li><a href="industrial-visit.html">Industrial Visits</a></li>
+              <li><a href="photo-videography.html">Photography and Videography</a></li>
+              <li><a href="print-media.html">Print Media</a></li>
+              <li><a href="tender-contracts.html">Tenders</a></li>
+            </ul>
+          </li>
+
+          <li class="dropdown">
+            <ul class="submenu">
+              <li><a href="photo-gallery.html">Photos Gallery</a></li>
+              <li><a href="enews-papers.html">E-News Papers</a></li>
+              <li><a href="pasm.html">PASM</a></li>
+            </ul>
+          </li>
+
+          <li class="dropdown">
+            <a class="dropdown-toggle">QUICK LINKS &amp; DOWNLOADS<span class="arrow"></span></a>
+            <ul class="submenu">
+              <li><a href="logos.html" target="_new">NLCIL SUBSIDIARIES LOGOS</a></li>
+              <li><a href="images/logo.png" target="_new">NLCIL LOGO</a></li>
+              <li><a href="images/NLCIL_Special_logo 70 Years.png" target="_new">NLCIL 70<sup>th</sup> YEAR LOGO</a></li>
+              <li><a href="images/Lion_Mascot.png" target="_new">NLCIL NEYON MASCOT</a></li>
+              <li><a href="images/NLCIL-CorporateIdentity Manual.pdf" target="_new">NLCIL CORPORATE IDENTITY MANUAL</a></li>
+              <li><a href="images/Social media QR.png" target="_new">NLCIL SOCIAL MEDIA QR</a></li>
+              <li><a href="images/Vision Mission.jpeg" target="_new">NLCIL VISION MISSION</a></li>
+              <li><a href="images/Core Values English.jpeg" target="_new">NLCIL CORE VALUES</a></li>
+              <li><a href="https://drive.google.com/file/d/1DWem-NMva3W9RwPB_Ec2r1c06kmfD0zs/view?pli=1" target="_blank">NLCIL THEME SONG</a></li>
+            </ul>
+          </li>
+
+          <li class="dropdown">
+            <a class="dropdown-toggle">OTHER LINKS<span class="arrow"></span></a>
+            <ul class="submenu">
+              <li><a class="dropdown-item" href="https://www.nlcindia.in/" target="_blank" rel="noopener noreferrer">NLCIL Website</a></li>
+              <li><a class="dropdown-item" href="http://172.16.128.53/" target="_blank" rel="noopener noreferrer">TPS 1</a></li>
+              <li><a class="dropdown-item" href="http://172.16.140.54/TPS1EXP/" target="_blank" rel="noopener noreferrer">TPS I EXP</a></li>
+              <li><a class="dropdown-item" href="http://172.16.164.68/" target="_blank" rel="noopener noreferrer">TPS II</a></li>
+              <li><a class="dropdown-item" href="http://172.16.170.234/" target="_blank" rel="noopener noreferrer">TPS II EXP</a></li>
+              <li><a class="dropdown-item" href="http://172.16.92.52:8080/web/" target="_blank" rel="noopener noreferrer">MINE 1 &amp; 1A</a></li>
+              <li><a class="dropdown-item" href="http://172.18.6.154/" target="_blank" rel="noopener noreferrer">MINE 2</a></li>
+              <li><a class="dropdown-item" href="http://172.16.78.105:9090/ta/mainpage.asp" target="_blank" rel="noopener noreferrer">TA OFFICE</a></li>
+              <li><a class="dropdown-item" href="http://172.16.104.51/" target="_blank" rel="noopener noreferrer">MM COMPLEX</a></li>
+              <li><a class="dropdown-item" href="http://172.16.120.39/hospital/" target="_blank" rel="noopener noreferrer">GENERAL HOSPITAL</a></li>
+              <li><a class="dropdown-item" href="http://nlcintra.nlcindia.com/csr/csr.php" target="_blank" rel="noopener noreferrer">CSR</a></li>
+              <li><a class="dropdown-item" href="http://nlcintra.nlcindia.com/index.php?skip=cmdmsgrep" target="_blank" rel="noopener noreferrer">CORPORATE OFFICE</a></li>
+              <li><a class="dropdown-item" href="http://172.16.78.105:9090/ta/mainpage.asp" target="_blank" rel="noopener noreferrer">TOWNSHIP ADMINISTRATION</a></li>
+              <li><a class="dropdown-item" href="http://ldc.nlcindia.com/tccoordination/libtd/DEFAULT.asp" target="_blank" rel="noopener noreferrer">L&amp;DC Library</a></li>
+            </ul>
+          </li>
+
+          <li><a href="#contact-container">CONTACT US</a></li>
+          <li><a href="https://docs.google.com/document/d/1b1aPCvhGs6FUdbkSNvD3pyn2vra5cnSY/preview" target="_blank" rel="noopener noreferrer">TELEPHONE DIRECTORY</a></li>
+        </ul>
+
+        <div class="menu-toggle" aria-label="Toggle menu" onclick="toggleMobileNav()">☰</div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT SCOPED INSIDE .pm-wrapper -->
+  <main class="pm-wrapper">
+
+    <!-- 1. OFFICIAL BREADCRUMB BAR -->
+    <div class="pm-breadcrumb-bar" aria-label="Breadcrumb">
+      <div class="pm-container pm-breadcrumb-inner">
+        <ol class="pm-breadcrumb-list">
+          <li><a href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+          <li class="pm-breadcrumb-sep"><i class="fa-solid fa-chevron-right"></i></li>
+          <li><a href="index.html#services">Divisions</a></li>
+          <li class="pm-breadcrumb-sep"><i class="fa-solid fa-chevron-right"></i></li>
+          <li class="pm-breadcrumb-current" aria-current="page">Print Media</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- 2. FORMAL INSTITUTIONAL BANNER (HERO) -->
+    <section class="pm-hero">
+      <div class="pm-container">
+        <div class="pm-hero-inner">
+          <h1>Print Media</h1>
+          <p>
+            The official publishing, editorial, bilingual press relations, and print media monitoring (PASM) wing of NLC India Limited—documenting institutional milestones across mining, thermal power, and renewable energy with statutory accuracy.
+          </p>
+          <div class="pm-hero-actions">
+            <a href="https://www.nlcindia.in/website/en/media/newsletter/browncoal.html" class="pm-btn-gold">
+              <i class="fa-solid fa-book-open"></i> Brown Coal
+            </a>
+            <a href="https://www.nlcindia.in/website/en/vigilance/publications.html" class="pm-btn-gold">
+              <i class="fa-solid fa-book-open"></i> Neyveli Vigil
+            </a>
+            <a href="https://www.nlcindia.in/website/en/media/cmdmessage.html" class="pm-btn-gold">
+              <i class="fa-solid fa-book-open"></i> CMD's Message
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INSTITUTIONAL SNAPSHOT STRIP -->
+    <section class="pm-snapshot-strip" aria-label="Print Media Snapshot">
+      <div class="pm-container">
+        <div class="pm-snapshot-grid">
+          <div class="pm-snapshot-item">
+            <div class="pm-snapshot-icon"><i class="fa-solid fa-language"></i></div>
+            <div>
+              <div class="pm-snapshot-val">Trilingual</div>
+              <div class="pm-snapshot-lbl">English, Tamil &amp; Hindi Publishing</div>
+            </div>
+          </div>
+
+          <div class="pm-snapshot-item">
+            <div class="pm-snapshot-icon"><i class="fa-solid fa-book"></i></div>
+            <div>
+              <div class="pm-snapshot-val">Quarterly</div>
+              <div class="pm-snapshot-lbl">Brown Coal House Journal</div>
+            </div>
+          </div>
+
+          <div class="pm-snapshot-item">
+            <div class="pm-snapshot-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <div>
+              <div class="pm-snapshot-val">Annual</div>
+              <div class="pm-snapshot-lbl">Neyveli VIGIL Digest</div>
+            </div>
+          </div>
+
+          <div class="pm-snapshot-item">
+            <div class="pm-snapshot-icon"><i class="fa-solid fa-newspaper"></i></div>
+            <div>
+              <div class="pm-snapshot-val">Daily Desk</div>
+              <div class="pm-snapshot-lbl">PASM Print Media Monitoring</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ABOUT THE PRINT MEDIA SECTION -->
+    <section id="about-print" class="pm-section pm-bg-white">
+      <div class="pm-container">
+        <div class="pm-section-head">
+          <span class="pm-kicker">Divisional Overview</span>
+          <h2>About the Print Media Section</h2>
+          <div class="pm-title-rule"></div>
+        </div>
+
+        <div class="pm-about-grid">
+          <div class="pm-about-text">
+            <p>
+              Operating under the administrative purview of the Ministry of Coal at Neyveli, Tamil Nadu, the Print Media Section of the Corporate Communications Department serves as the authoritative editorial and publishing arm of NLC India Limited. It functions as a vital institutional bridge connecting executive leadership with internal employees, township communities, and the regional and national press corps.
+            </p>
+            <p>
+              Across NLCIL's sprawling operational footprint—encompassing open-cast lignite mines, thermal power stations, and rapidly expanding renewable solar and wind energy projects—the section translates complex technical achievements, financial milestones, and CSR initiatives into structured bilingual and trilingual corporate literature in strict compliance with Government of India and Navratna PSU communication standards.
+            </p>
+          </div>
+
+          <aside class="pm-mandate-box">
+            <h3>Core Institutional Mandate</h3>
+            <ul class="pm-mandate-list">
+              <li><i class="fa-solid fa-circle-check"></i><span>Bilingual Press Releases &amp; Media Dissemination</span></li>
+              <li><i class="fa-solid fa-circle-check"></i><span>Flagship Trilingual Corporate Publications</span></li>
+              <li><i class="fa-solid fa-circle-check"></i><span>Executive &amp; Statutory Policy Communications</span></li>
+              <li><i class="fa-solid fa-circle-check"></i><span>Daily Press Monitoring &amp; Translation (PASM)</span></li>
+              <li><i class="fa-solid fa-circle-check"></i><span>Mega-Event &amp; National Day Print Publicity</span></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FUNCTIONAL CELLS & OPERATIONAL STRUCTURE -->
+    <section id="cells" class="pm-section pm-bg-slate">
+      <div class="pm-container">
+        <div class="pm-section-head">
+          <span class="pm-kicker">Operational Structure</span>
+          <h2>Functional Cells &amp; Operational Structure</h2>
+          <div class="pm-title-rule"></div>
+          <p>Specialized desks managing editorial integrity, graphic production, and daily print media intelligence.</p>
+        </div>
+
+        <div class="pm-cells-grid">
+          <!-- Cell 1 -->
+          <article class="pm-cell-card">
+            <div class="pm-cell-icon"><i class="fa-solid fa-pen-nib"></i></div>
+            <h3>Editorial &amp; Proofreading Cell</h3>
+            <p class="pm-cell-desc">Ensures factual accuracy, institutional tone, and linguistic harmonization across all official press and print releases.</p>
+            <ul class="pm-cell-list">
+              <li>Bilingual press communiqués for national &amp; regional dailies</li>
+              <li>CMD messages, commemorative addresses &amp; speeches</li>
+              <li>Technical data verification &amp; Hindi Cell coordination</li>
+            </ul>
+          </article>
+
+          <!-- Cell 2 -->
+          <article class="pm-cell-card">
+            <div class="pm-cell-icon"><i class="fa-solid fa-object-group"></i></div>
+            <h3>Layout &amp; Creative Production Unit</h3>
+            <p class="pm-cell-desc">Executes professional desktop publishing, typography, and print-ready artwork aligned with NLCIL brand standards.</p>
+            <ul class="pm-cell-list">
+              <li>InDesign &amp; Illustrator book and house journal DTP</li>
+              <li>National Day newspaper jackets &amp; corporate supplements</li>
+              <li>VIP briefing folders, certificates &amp; brand compliance</li>
+            </ul>
+          </article>
+
+          <!-- Cell 3 -->
+          <article class="pm-cell-card">
+            <div class="pm-cell-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+            <h3>Media Intelligence &amp; Archival Cell (PASM)</h3>
+            <p class="pm-cell-desc">Monitors daily print coverage to provide timely media intelligence and maintain historical corporate press records.</p>
+            <ul class="pm-cell-list">
+              <li>Daily national &amp; regional print press dossier</li>
+              <li>Tamil-to-English executive translation &amp; briefs</li>
+              <li>Physical &amp; digital press cuttings archival library</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FLAGSHIP PUBLICATIONS & PRINT PORTFOLIO -->
+    <section id="publications" class="pm-section pm-bg-white">
+      <div class="pm-container">
+        <div class="pm-section-head">
+          <span class="pm-kicker">Published Works &amp; Collaterals</span>
+          <h2>Flagship Publications &amp; Print Portfolio</h2>
+          <div class="pm-title-rule"></div>
+          <p>Authoritative house journals, vigilance digests, official press communiqués, and mega-event print publicity.</p>
+        </div>
+
+        <div class="pm-pub-grid">
+          <!-- Publication 1 -->
+          <article class="pm-pub-card">
+            <div class="pm-pub-media">
+              <span class="pm-pub-cat">Quarterly House Journal</span>
+              <img src="https://images.unsplash.com/photo-1544716278-e513176f20b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Brown Coal House Journal" loading="lazy">
+            </div>
+            <div class="pm-pub-body">
+              <h3>Brown Coal (BCL)</h3>
+              <p>NLCIL's flagship institutional house journal chronicling operational milestones, technological upgrades in mining and power generation, CSR initiatives, and township cultural activities.</p>
+            </div>
+            <div class="pm-pub-meta">
+              <i class="fa-solid fa-calendar-check"></i> Trilingual (EN / TA / HI) &bull; Quarterly
+            </div>
+          </article>
+
+          <!-- Publication 2 -->
+          <article class="pm-pub-card">
+            <div class="pm-pub-media">
+              <span class="pm-pub-cat">Annual Vigilance Digest</span>
+              <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Neyveli VIGIL Digest" loading="lazy">
+            </div>
+            <div class="pm-pub-body">
+              <h3>Neyveli VIGIL</h3>
+              <p>Annual commemorative digest published during Vigilance Awareness Week in alignment with CVC guidelines, featuring keynote essays, systemic improvement studies, and integrity initiatives.</p>
+            </div>
+            <div class="pm-pub-meta">
+              <i class="fa-solid fa-shield-halved"></i> CVC Guidelines &bull; Annual Edition
+            </div>
+          </article>
+
+          <!-- Publication 3 -->
+          <article class="pm-pub-card">
+            <div class="pm-pub-media">
+              <span class="pm-pub-cat">Media Outreach</span>
+              <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Official Press Releases" loading="lazy">
+            </div>
+            <div class="pm-pub-body">
+              <h3>Official Press Releases</h3>
+              <p>Meticulously vetted bilingual news announcements issued to national financial dailies, news agencies, and regional vernacular newspapers covering project launches and corporate milestones.</p>
+            </div>
+            <div class="pm-pub-meta">
+              <i class="fa-solid fa-newspaper"></i> Bilingual (EN / TA) &bull; Daily / Event-Based
+            </div>
+          </article>
+
+          <!-- Publication 4 -->
+          <article class="pm-pub-card">
+            <div class="pm-pub-media">
+              <span class="pm-pub-cat">Publicity &amp; Outreach</span>
+              <img src="https://images.unsplash.com/photo-1531685250784-af5e88faca18?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Mega-Event Print Collaterals" loading="lazy">
+            </div>
+            <div class="pm-pub-body">
+              <h3>Mega-Event Print Collaterals</h3>
+              <p>Comprehensive print publicity including multi-color posters, invitation booklets, souvenirs, entry badges, and newspaper supplements for flagship institutional fixtures and national observances.</p>
+            </div>
+            <div class="pm-pub-meta">
+              <i class="fa-solid fa-flag"></i> Neyveli Book Fair &amp; National Days
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. STANDARD PUBLICATION & PRINT WORKFLOW (REFERENCE TABLE) -->
+    <section id="workflow" class="pm-section pm-bg-slate">
+      <div class="pm-container">
+        <div class="pm-section-head">
+          <span class="pm-kicker">Quality Assurance &amp; SOP</span>
+          <h2>Standard Publication &amp; Print Workflow</h2>
+          <div class="pm-title-rule"></div>
+          <p>Four-stage standard operating procedure ensuring editorial precision, statutory compliance, and timely print delivery.</p>
+        </div>
+
+        <div class="pm-table-wrap">
+          <table class="pm-sop-table">
+            <thead>
+              <tr>
+                <th style="width: 14%;">Stage</th>
+                <th style="width: 28%;">Workflow Phase</th>
+                <th style="width: 58%;">Key Operational Activities &amp; Controls</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="pm-stage-badge">Stage 01</span></td>
+                <td><strong>Requisition &amp; Content Gathering</strong></td>
+                <td>Receipt of formal publication request or press brief from CCD / operational units, followed by field coverage and photo/data harvesting across mines, thermal stations, and renewable sites.</td>
+              </tr>
+              <tr>
+                <td><span class="pm-stage-badge">Stage 02</span></td>
+                <td><strong>Editorial Drafting &amp; Translation</strong></td>
+                <td>Authoritative English drafting, simultaneous Tamil and Hindi harmonization in coordination with the Hindi Cell, and rigorous factual/statistical verification.</td>
+              </tr>
+              <tr>
+                <td><span class="pm-stage-badge">Stage 03</span></td>
+                <td><strong>DTP Layout &amp; Brand Proofing</strong></td>
+                <td>Multi-page pagination and graphic design in Adobe InDesign and Illustrator, checked strictly against the NLCIL Corporate Identity Manual and official typography norms.</td>
+              </tr>
+              <tr>
+                <td><span class="pm-stage-badge">Stage 04</span></td>
+                <td><strong>Competent Authority Approval &amp; Publishing</strong></td>
+                <td>Final sign-off by the Head of Corporate Communications Department, dispatch to empanelled offset printing presses, and simultaneous digital archiving on the corporate portal.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CONTACT US SECTION (FORM-FREE) -->
+    <section id="contact-container" class="pm-section pm-bg-white">
+      <div class="pm-container">
+        <div class="pm-section-head">
+          <span class="pm-kicker">Departmental Contact</span>
+          <h2>Contact Us &mdash; Print Media Section</h2>
+          <div class="pm-title-rule"></div>
+          <p>For press releases, house journal contributions, official print collaterals, and PASM media inquiries.</p>
+        </div>
+
+        <div class="pm-contact-grid">
+          <!-- Card 1: Office Address -->
+          <div class="pm-contact-card">
+            <div class="pm-contact-head">
+              <div class="pm-contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <h3>Location</h3>
+            </div>
+            <p>
+              <strong>Print Media Section,</strong><br>
+              Corporate Communications Department,<br>
+              NLC India Limited, Museum Road, Block-2,<br>
+              Neyveli Township, Cuddalore Dt.,<br>
+              Tamil Nadu &ndash; 607801
+            </p>
+          </div>
+
+          <!-- Card 2: Official Correspondence -->
+          <div class="pm-contact-card">
+            <div class="pm-contact-head">
+              <div class="pm-contact-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
+              <h3>Email</h3>
+            </div>
+            <p><a href="mailto:printmedia.ccd@nlcindia.in">printmedia.ccd@nlcindia.in</a></p>
+            <p>Copy to: </p>
+            <p>
+              <a href="mailto:ccd@nlcindia.in">ccd@nlcindia.in</a><br>
+            </p>
+          </div>
+
+          <!-- Card 3: Telephone & Working Hours -->
+          <div class="pm-contact-card">
+            <div class="pm-contact-head">
+              <div class="pm-contact-icon"><i class="fa-solid fa-phone-volume"></i></div>
+              <h3>Landline</h3>
+            </div>
+            <p>
+              <a href="tel:60388">60388</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- EXACT FOOTER VERBATIM FROM PRINT-MEDIA_2.HTML -->
+  <footer>
+    <p style="font-weight: 600; font-size: larger;">Follow us on social media</p>
+    <div class="social-media">
+      <a href="https://www.facebook.com/nlcindialtd/" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook"></i></a>
+      <a href="https://in.linkedin.com/in/nlc-india-limited-nlcil-148a53210?trk=public_post_feed-actor-name" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i></a>
+      <a href="https://www.instagram.com/nlcindialtd" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.youtube.com/@NLCIndiaLimited" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube"></i></a>
+      <a href="https://x.com/nlcindialimited" target="_blank" rel="noopener noreferrer"><i class="fab fa-x-twitter"></i></a>
+      <a href="https://www.threads.com/@nlcindialtd" target="_blank" rel="noopener noreferrer"><i class="fab fa-threads"></i></a>
+      <a href="https://whatsapp.com/channel/0029Vb6TTz0FCCobtT1YD617" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i></a>
+    </div>
+    <p>Corporate Communications Department, NLC India Limited,
+Museum Road, Block-2, Neyveli Township, Neyveli, Cuddalore Dt., Tamil Nadu - 607801</p>
+    <p>© 2026 NLCIL Corporate Communications Department</p>
+  </footer>
+
+  <!-- CRITICAL: External script file for mobile menu behavior -->
+  <script src="script.js"></script>
+</body>
+</html>
