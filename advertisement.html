@@ -17,6 +17,24 @@
 
   <style>
     /* ==========================================================================
+       DEFENSIVE VISIBILITY FIX
+       Prevents global style.css or script.js from hiding header/main on hosted site
+       ========================================================================== */
+    header,
+    main.ads-wrapper,
+    main.ads-wrapper section {
+      display: block !important;
+      position: relative !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      height: auto !important;
+    }
+
+    main.ads-wrapper section.ads-hero {
+      display: flex !important;
+    }
+
+    /* ==========================================================================
        SCOPED CSS FOR MAIN CONTENT ONLY
        All custom styles are scoped under .ads-wrapper to avoid clashing with style.css
        ========================================================================== */
@@ -513,7 +531,7 @@
     <section class="ads-hero">
       <div class="ads-container">
         <div class="ads-hero-content">
-          <h1>Advertisements & Sponsorships</h1>
+          <h1>Advertisements &amp; Sponsorships</h1>
           <p>Empowering brand synergy and corporate outreach. Discover how NLC India Limited strategically aligns with media platforms, national events, and publishing houses to communicate our vision to the world.</p>
         </div>
       </div>
@@ -533,7 +551,7 @@
                 <div class="ads-feature-icon"><i class="fa-solid fa-bullhorn"></i></div>
                 <div class="ads-feature-text">
                   <h4>Media Advertising Strategy</h4>
-                  <p>Targeted placements in leading national & regional publications, amplifying corporate milestones and statutory releases.</p>
+                  <p>Targeted placements in leading national &amp; regional publications, amplifying corporate milestones and statutory releases.</p>
                 </div>
               </div>
               <div class="ads-feature-item">
@@ -639,9 +657,8 @@ Museum Road, Block-2, Neyveli Township, Neyveli, Cuddalore Dt., Tamil Nadu - 607
               <i class="fa-solid fa-envelope"></i>
             </div>
             <h4>Email</h4>
-            <a href="mailto:publicity.ccd@nlcindia.in">publicity.ccd@nlcindia.in</a></p>
-            <p>Copy to: </p>
-              <a href="mailto:ccd@nlcindia.in">ccd@nlcindia.in</a>
+            <p><a href="mailto:publicity.ccd@nlcindia.in">publicity.ccd@nlcindia.in</a></p>
+            <p>Copy to: <a href="mailto:ccd@nlcindia.in">ccd@nlcindia.in</a></p>
           </div>
 
           <div class="ads-contact-card">
@@ -649,7 +666,7 @@ Museum Road, Block-2, Neyveli Township, Neyveli, Cuddalore Dt., Tamil Nadu - 607
               <i class="fa-solid fa-phone"></i>
             </div>
             <h4>Landline</h4>
-            <a href="tel:60323">60323</a><br>
+            <p><a href="tel:60323">60323</a></p>
           </div>
 
         </div>
