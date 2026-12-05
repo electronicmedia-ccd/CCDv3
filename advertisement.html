@@ -21,8 +21,8 @@
        Prevents global style.css or script.js from hiding header/main on hosted site
        ========================================================================== */
     header,
-    main.ads-wrapper,
-    main.ads-wrapper section {
+    main.corp-wrapper,
+    main.corp-wrapper section {
       display: block !important;
       position: relative !important;
       opacity: 1 !important;
@@ -30,38 +30,38 @@
       height: auto !important;
     }
 
-    main.ads-wrapper section.ads-hero {
+    main.corp-wrapper section.corp-hero {
       display: flex !important;
     }
 
     /* ==========================================================================
        SCOPED CSS FOR MAIN CONTENT ONLY
-       All custom styles are scoped under .ads-wrapper to avoid clashing with style.css
+       All custom styles are scoped under .corp-wrapper to avoid clashing with style.css
        ========================================================================== */
     
-    .ads-wrapper {
-      --ads-navy: #002b49;
-      --ads-blue: #1e3a8a;
-      --ads-accent: #0284c7;
-      --ads-gold: #f59e0b;
-      --ads-bg: #f8fafc;
-      --ads-text: #0f172a;
-      --ads-muted: #64748b;
-      --ads-border: #e2e8f0;
+    .corp-wrapper {
+      --corp-navy: #002b49;
+      --corp-blue: #1e3a8a;
+      --corp-accent: #0284c7;
+      --corp-gold: #f59e0b;
+      --corp-bg: #f8fafc;
+      --corp-text: #0f172a;
+      --corp-muted: #64748b;
+      --corp-border: #e2e8f0;
       
-      --ads-shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
-      --ads-shadow-md: 0 10px 30px -5px rgba(0, 43, 73, 0.08);
-      --ads-shadow-lg: 0 20px 40px -10px rgba(0, 43, 73, 0.12);
+      --corp-shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+      --corp-shadow-md: 0 10px 30px -5px rgba(0, 43, 73, 0.08);
+      --corp-shadow-lg: 0 20px 40px -10px rgba(0, 43, 73, 0.12);
       
-      --ads-transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      --corp-transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
       
       font-family: 'Poppins', sans-serif;
-      color: var(--ads-text);
-      background-color: var(--ads-bg);
+      color: var(--corp-text);
+      background-color: var(--corp-bg);
       line-height: 1.6;
     }
 
-    .ads-wrapper .ads-container {
+    .corp-wrapper .corp-container {
       width: 100%;
       max-width: 1280px;
       margin: 0 auto;
@@ -69,22 +69,22 @@
     }
 
     /* Typography scoped */
-    .ads-wrapper h1, 
-    .ads-wrapper h2, 
-    .ads-wrapper h3, 
-    .ads-wrapper h4 {
-      color: var(--ads-navy);
+    .corp-wrapper h1, 
+    .corp-wrapper h2, 
+    .corp-wrapper h3, 
+    .corp-wrapper h4 {
+      color: var(--corp-navy);
       font-weight: 700;
       line-height: 1.2;
       margin-top: 0;
     }
     
-    .ads-wrapper .ads-section-header {
+    .corp-wrapper .corp-section-header {
       text-align: center;
       margin-bottom: 60px;
     }
     
-    .ads-wrapper .ads-section-header h2 {
+    .corp-wrapper .corp-section-header h2 {
       font-size: 2.5rem;
       letter-spacing: -0.02em;
       margin-bottom: 16px;
@@ -92,7 +92,7 @@
       display: inline-block;
     }
     
-    .ads-wrapper .ads-section-header h2::after {
+    .corp-wrapper .corp-section-header h2::after {
       content: '';
       position: absolute;
       bottom: -12px;
@@ -100,12 +100,12 @@
       transform: translateX(-50%);
       width: 60px;
       height: 4px;
-      background: var(--ads-gold);
+      background: var(--corp-gold);
       border-radius: 4px;
     }
     
-    .ads-wrapper .ads-section-header p {
-      color: var(--ads-muted);
+    .corp-wrapper .corp-section-header p {
+      color: var(--corp-muted);
       font-size: 1.1rem;
       max-width: 700px;
       margin: 0 auto;
@@ -113,9 +113,9 @@
     }
 
     /* Hero Section */
-    .ads-wrapper .ads-hero {
+    .corp-wrapper .corp-hero {
       position: relative;
-      background: linear-gradient(135deg, var(--ads-navy) 0%, var(--ads-blue) 100%);
+      background: linear-gradient(135deg, var(--corp-navy) 0%, var(--corp-blue) 100%);
       padding: 110px 0;
       overflow: hidden;
       display: flex;
@@ -124,7 +124,7 @@
       text-align: center;
     }
 
-    .ads-wrapper .ads-hero::before {
+    .corp-wrapper .corp-hero::before {
       content: '';
       position: absolute;
       inset: 0;
@@ -133,19 +133,19 @@
       mix-blend-mode: overlay;
     }
 
-    .ads-wrapper .ads-hero-content {
+    .corp-wrapper .corp-hero-content {
       position: relative;
       z-index: 2;
     }
 
-    .ads-wrapper .ads-hero-tag {
+    .corp-wrapper .corp-hero-tag {
       display: inline-block;
       padding: 6px 18px;
       background: rgba(255, 255, 255, 0.1);
       backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 30px;
-      color: var(--ads-gold);
+      color: var(--corp-gold);
       font-size: 0.85rem;
       font-weight: 600;
       letter-spacing: 1px;
@@ -153,14 +153,14 @@
       margin-bottom: 24px;
     }
 
-    .ads-wrapper .ads-hero h1 {
+    .corp-wrapper .corp-hero h1 {
       font-size: 3.5rem;
       color: #ffffff;
       margin-bottom: 24px;
       letter-spacing: -0.03em;
     }
 
-    .ads-wrapper .ads-hero p {
+    .corp-wrapper .corp-hero p {
       font-size: 1.15rem;
       color: #cbd5e1;
       font-weight: 300;
@@ -169,131 +169,131 @@
     }
 
     /* About Section */
-    .ads-wrapper .ads-about-section {
+    .corp-wrapper .corp-about-section {
       padding: 100px 0;
       background: #ffffff;
     }
 
-    .ads-wrapper .ads-about-grid {
+    .corp-wrapper .corp-about-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 60px;
       align-items: center;
     }
 
-    .ads-wrapper .ads-about-content h3 {
+    .corp-wrapper .corp-about-content h3 {
       font-size: 2rem;
       margin-bottom: 24px;
     }
 
-    .ads-wrapper .ads-about-content p {
-      color: var(--ads-muted);
+    .corp-wrapper .corp-about-content p {
+      color: var(--corp-muted);
       font-size: 1.05rem;
       margin-bottom: 20px;
       line-height: 1.8;
     }
     
-    .ads-wrapper .ads-about-features {
+    .corp-wrapper .corp-about-features {
       margin-top: 30px;
       display: flex;
       flex-direction: column;
       gap: 20px;
     }
     
-    .ads-wrapper .ads-feature-item {
+    .corp-wrapper .corp-feature-item {
       display: flex;
       align-items: flex-start;
       gap: 16px;
     }
     
-    .ads-wrapper .ads-feature-icon {
+    .corp-wrapper .corp-feature-icon {
       width: 50px;
       height: 50px;
       border-radius: 12px;
-      background: var(--ads-bg);
-      color: var(--ads-accent);
+      background: var(--corp-bg);
+      color: var(--corp-accent);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 1.3rem;
       flex-shrink: 0;
-      box-shadow: var(--ads-shadow-sm);
+      box-shadow: var(--corp-shadow-sm);
     }
     
-    .ads-wrapper .ads-feature-text h4 {
+    .corp-wrapper .corp-feature-text h4 {
       font-size: 1.1rem;
       margin-bottom: 6px;
     }
     
-    .ads-wrapper .ads-feature-text p {
+    .corp-wrapper .corp-feature-text p {
       font-size: 0.95rem;
       margin-bottom: 0;
     }
 
-    .ads-wrapper .ads-about-image {
+    .corp-wrapper .corp-about-image {
       position: relative;
       border-radius: 20px;
       overflow: hidden;
-      box-shadow: var(--ads-shadow-lg);
+      box-shadow: var(--corp-shadow-lg);
     }
     
-    .ads-wrapper .ads-about-image img {
+    .corp-wrapper .corp-about-image img {
       width: 100%;
       height: auto;
       display: block;
       transform: scale(1.02);
-      transition: var(--ads-transition);
+      transition: var(--corp-transition);
     }
     
-    .ads-wrapper .ads-about-image:hover img {
+    .corp-wrapper .corp-about-image:hover img {
       transform: scale(1.05);
     }
 
     /* Gallery / Portfolio Section */
-    .ads-wrapper .ads-gallery-section {
+    .corp-wrapper .corp-gallery-section {
       padding: 100px 0;
-      background: var(--ads-bg);
+      background: var(--corp-bg);
     }
 
-    .ads-wrapper .ads-portfolio-grid {
+    .corp-wrapper .corp-portfolio-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 30px;
     }
 
-    .ads-wrapper .ads-portfolio-card {
+    .corp-wrapper .corp-portfolio-card {
       position: relative;
       border-radius: 16px;
       overflow: hidden;
       background: #ffffff;
-      box-shadow: var(--ads-shadow-md);
+      box-shadow: var(--corp-shadow-md);
       cursor: pointer;
     }
 
-    .ads-wrapper .ads-portfolio-img {
+    .corp-wrapper .corp-portfolio-img {
       position: relative;
       width: 100%;
       height: 350px;
       overflow: hidden;
     }
 
-    .ads-wrapper .ads-portfolio-img img {
+    .corp-wrapper .corp-portfolio-img img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .ads-wrapper .ads-portfolio-card:hover .ads-portfolio-img img {
+    .corp-wrapper .corp-portfolio-card:hover .corp-portfolio-img img {
       transform: scale(1.08);
     }
     
-    .ads-wrapper .ads-portfolio-category {
+    .corp-wrapper .corp-portfolio-category {
       position: absolute;
       top: 20px;
       left: 20px;
       background: rgba(255, 255, 255, 0.95);
-      color: var(--ads-navy);
+      color: var(--corp-navy);
       padding: 6px 14px;
       border-radius: 8px;
       font-size: 0.75rem;
@@ -301,10 +301,10 @@
       text-transform: uppercase;
       letter-spacing: 0.5px;
       z-index: 10;
-      box-shadow: var(--ads-shadow-sm);
+      box-shadow: var(--corp-shadow-sm);
     }
 
-    .ads-wrapper .ads-portfolio-overlay {
+    .corp-wrapper .corp-portfolio-overlay {
       position: absolute;
       inset: 0;
       background: linear-gradient(to top, rgba(0, 43, 73, 0.95) 0%, rgba(0, 43, 73, 0.4) 50%, transparent 100%);
@@ -313,97 +313,97 @@
       justify-content: flex-end;
       padding: 35px 30px;
       opacity: 0;
-      transition: var(--ads-transition);
+      transition: var(--corp-transition);
       z-index: 5;
     }
 
-    .ads-wrapper .ads-portfolio-card:hover .ads-portfolio-overlay {
+    .corp-wrapper .corp-portfolio-card:hover .corp-portfolio-overlay {
       opacity: 1;
     }
 
-    .ads-wrapper .ads-portfolio-overlay h4 {
+    .corp-wrapper .corp-portfolio-overlay h4 {
       color: #ffffff;
       font-size: 1.5rem;
       margin-bottom: 10px;
       transform: translateY(20px);
-      transition: var(--ads-transition);
+      transition: var(--corp-transition);
       transition-delay: 0.1s;
     }
 
-    .ads-wrapper .ads-portfolio-overlay p {
+    .corp-wrapper .corp-portfolio-overlay p {
       color: rgba(255, 255, 255, 0.85);
       font-size: 0.95rem;
       line-height: 1.5;
       transform: translateY(20px);
-      transition: var(--ads-transition);
+      transition: var(--corp-transition);
       transition-delay: 0.15s;
       margin-bottom: 0;
     }
 
-    .ads-wrapper .ads-portfolio-card:hover .ads-portfolio-overlay h4,
-    .ads-wrapper .ads-portfolio-card:hover .ads-portfolio-overlay p {
+    .corp-wrapper .corp-portfolio-card:hover .corp-portfolio-overlay h4,
+    .corp-wrapper .corp-portfolio-card:hover .corp-portfolio-overlay p {
       transform: translateY(0);
     }
 
     /* Contact Section (Glassmorphism Cards) */
-    .ads-wrapper .ads-contact-section {
+    .corp-wrapper .corp-contact-section {
       padding: 100px 0;
       background: #ffffff;
       position: relative;
     }
 
-    .ads-wrapper .ads-contact-grid {
+    .corp-wrapper .corp-contact-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 30px;
       margin-top: 40px;
     }
 
-    .ads-wrapper .ads-contact-card {
+    .corp-wrapper .corp-contact-card {
       background: rgba(255, 255, 255, 0.7);
       backdrop-filter: blur(20px);
-      border: 1px solid var(--ads-border);
+      border: 1px solid var(--corp-border);
       border-radius: 20px;
       padding: 40px 30px;
       text-align: center;
-      box-shadow: var(--ads-shadow-md);
-      transition: var(--ads-transition);
+      box-shadow: var(--corp-shadow-md);
+      transition: var(--corp-transition);
     }
 
-    .ads-wrapper .ads-contact-card:hover {
+    .corp-wrapper .corp-contact-card:hover {
       transform: translateY(-10px);
-      box-shadow: var(--ads-shadow-lg);
+      box-shadow: var(--corp-shadow-lg);
       border-color: rgba(2, 132, 199, 0.2);
     }
 
-    .ads-wrapper .ads-contact-icon {
+    .corp-wrapper .corp-contact-icon {
       width: 70px;
       height: 70px;
-      background: linear-gradient(135deg, var(--ads-bg) 0%, #e2e8f0 100%);
-      color: var(--ads-blue);
+      background: linear-gradient(135deg, var(--corp-bg) 0%, #e2e8f0 100%);
+      color: var(--corp-blue);
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 1.8rem;
       margin: 0 auto 24px;
-      box-shadow: inset 0 2px 4px rgba(255,255,255,0.8), var(--ads-shadow-sm);
-      transition: var(--ads-transition);
+      box-shadow: inset 0 2px 4px rgba(255,255,255,0.8), var(--corp-shadow-sm);
+      transition: var(--corp-transition);
     }
     
-    .ads-wrapper .ads-contact-card:hover .ads-contact-icon {
-      background: var(--ads-blue);
+    .corp-wrapper .corp-contact-card:hover .corp-contact-icon {
+      background: var(--corp-blue);
       color: #ffffff;
     }
 
-    .ads-wrapper .ads-contact-card h4 {
+    .corp-wrapper .corp-contact-card h4 {
       font-size: 1.25rem;
       margin-bottom: 12px;
     }
 
-    .ads-wrapper .ads-contact-card p, 
-    .ads-wrapper .ads-contact-card a {
-      color: var(--ads-muted);
+    .corp-wrapper .corp-contact-card p, 
+    .corp-wrapper .corp-contact-card a {
+      color: var(--corp-muted);
       font-size: 1rem;
       line-height: 1.6;
       text-decoration: none;
@@ -411,32 +411,32 @@
       margin-bottom: 0;
     }
     
-    .ads-wrapper .ads-contact-card a:hover {
-      color: var(--ads-accent);
+    .corp-wrapper .corp-contact-card a:hover {
+      color: var(--corp-accent);
     }
 
-    /* Responsive adjustments for ads-wrapper */
+    /* Responsive adjustments for corp-wrapper */
     @media (max-width: 1024px) {
-      .ads-wrapper .ads-hero h1 { font-size: 2.8rem; }
-      .ads-wrapper .ads-about-grid { gap: 40px; }
-      .ads-wrapper .ads-contact-grid { grid-template-columns: repeat(2, 1fr); }
+      .corp-wrapper .corp-hero h1 { font-size: 2.8rem; }
+      .corp-wrapper .corp-about-grid { gap: 40px; }
+      .corp-wrapper .corp-contact-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 850px) {
-      .ads-wrapper .ads-about-grid { grid-template-columns: 1fr; }
-      .ads-wrapper .ads-about-image { order: -1; }
-      .ads-wrapper .ads-portfolio-grid { grid-template-columns: 1fr; }
+      .corp-wrapper .corp-about-grid { grid-template-columns: 1fr; }
+      .corp-wrapper .corp-about-image { order: -1; }
+      .corp-wrapper .corp-portfolio-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 768px) {
-      .ads-wrapper .ads-hero { padding: 80px 0; }
-      .ads-wrapper .ads-hero h1 { font-size: 2.2rem; }
-      .ads-wrapper .ads-contact-grid { grid-template-columns: 1fr; }
+      .corp-wrapper .corp-hero { padding: 80px 0; }
+      .corp-wrapper .corp-hero h1 { font-size: 2.2rem; }
+      .corp-wrapper .corp-contact-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 576px) {
-      .ads-wrapper .ads-section-header h2 { font-size: 2rem; }
-      .ads-wrapper .ads-hero p { font-size: 1rem; }
+      .corp-wrapper .corp-section-header h2 { font-size: 2rem; }
+      .corp-wrapper .corp-hero p { font-size: 1rem; }
     }
   </style>
 </head>
@@ -524,13 +524,13 @@
     </nav>
   </header>
 
-  <!-- CUSTOM MAIN CONTENT SCOPED TO .ads-wrapper -->
-  <main class="ads-wrapper">
+  <!-- CUSTOM MAIN CONTENT SCOPED TO .corp-wrapper -->
+  <main class="corp-wrapper">
     
     <!-- Hero Section -->
-    <section class="ads-hero">
-      <div class="ads-container">
-        <div class="ads-hero-content">
+    <section class="corp-hero">
+      <div class="corp-container">
+        <div class="corp-hero-content">
           <h1>Advertisements &amp; Sponsorships</h1>
           <p>Empowering brand synergy and corporate outreach. Discover how NLC India Limited strategically aligns with media platforms, national events, and publishing houses to communicate our vision to the world.</p>
         </div>
@@ -538,25 +538,25 @@
     </section>
 
     <!-- About Section -->
-    <section id="about" class="ads-about-section">
-      <div class="ads-container">
-        <div class="ads-about-grid">
-          <div class="ads-about-content">
+    <section id="about" class="corp-about-section">
+      <div class="corp-container">
+        <div class="corp-about-grid">
+          <div class="corp-about-content">
             <h3>Strategic Brand Outreach</h3>
             <p>At NLC India Limited, our Advertising and Sponsorship initiatives are crafted to reinforce our standing as a 'Navratna' Enterprise. The Corporate Communications Department meticulously selects media channels and event partnerships that echo our core values of sustainability, innovation, and national growth.</p>
             <p>We are the architects of NLCIL's brand reputation. From nationwide print campaigns in top-tier financial dailies to title sponsorships of cultural and educational exhibitions, we ensure maximum visibility, stakeholder engagement, and positive corporate resonance across India.</p>
             
-            <div class="ads-about-features">
-              <div class="ads-feature-item">
-                <div class="ads-feature-icon"><i class="fa-solid fa-bullhorn"></i></div>
-                <div class="ads-feature-text">
+            <div class="corp-about-features">
+              <div class="corp-feature-item">
+                <div class="corp-feature-icon"><i class="fa-solid fa-bullhorn"></i></div>
+                <div class="corp-feature-text">
                   <h4>Media Advertising Strategy</h4>
                   <p>Targeted placements in leading national &amp; regional publications, amplifying corporate milestones and statutory releases.</p>
                 </div>
               </div>
-              <div class="ads-feature-item">
-                <div class="ads-feature-icon"><i class="fa-solid fa-handshake"></i></div>
-                <div class="ads-feature-text">
+              <div class="corp-feature-item">
+                <div class="corp-feature-icon"><i class="fa-solid fa-handshake"></i></div>
+                <div class="corp-feature-text">
                   <h4>Corporate Sponsorships</h4>
                   <p>Strategic partnerships with premier industry summits, cultural festivals, and high-impact CSR events.</p>
                 </div>
@@ -564,7 +564,7 @@
             </div>
           </div>
           
-          <div class="ads-about-image">
+          <div class="corp-about-image">
             <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Corporate Brand Strategy">
           </div>
         </div>
@@ -572,58 +572,58 @@
     </section>
 
     <!-- Gallery / Portfolio Section -->
-    <section id="gallery" class="ads-gallery-section">
-      <div class="ads-container">
-        <div class="ads-section-header">
+    <section id="gallery" class="corp-gallery-section">
+      <div class="corp-container">
+        <div class="corp-section-header">
           <h2>Our Portfolio</h2>
           <p>A curated showcase of our recent high-impact advertising campaigns, strategic event sponsorships, and award-winning corporate initiatives.</p>
         </div>
 
-        <div class="ads-portfolio-grid">
+        <div class="corp-portfolio-grid">
           
           <!-- Card 1: Platinum Jubilee Branding -->
-          <article class="ads-portfolio-card">
-            <div class="ads-portfolio-category">Brand Milestone</div>
-            <div class="ads-portfolio-img">
+          <article class="corp-portfolio-card">
+            <div class="corp-portfolio-category">Brand Milestone</div>
+            <div class="corp-portfolio-img">
               <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Platinum Jubilee Branding">
             </div>
-            <div class="ads-portfolio-overlay">
+            <div class="corp-portfolio-overlay">
               <h4>Platinum Jubilee Branding</h4>
               <p>Comprehensive design and rollout of the 70th Anniversary Special Logo and brand assets across all nationwide media, celebrating seven decades of energy excellence.</p>
             </div>
           </article>
 
           <!-- Card 2: Public Awareness Campaigns -->
-          <article class="ads-portfolio-card">
-            <div class="ads-portfolio-category">National Campaign</div>
-            <div class="ads-portfolio-img">
+          <article class="corp-portfolio-card">
+            <div class="corp-portfolio-category">National Campaign</div>
+            <div class="corp-portfolio-img">
               <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Public Awareness Campaigns">
             </div>
-            <div class="ads-portfolio-overlay">
+            <div class="corp-portfolio-overlay">
               <h4>Public Awareness Campaigns</h4>
               <p>Spearheading the Vigilance Awareness Week 'Probity for Prosperity' drive through high-visibility print, digital, and outdoor advertising initiatives.</p>
             </div>
           </article>
 
           <!-- Card 3: Corporate Publications -->
-          <article class="ads-portfolio-card">
-            <div class="ads-portfolio-category">Publishing</div>
-            <div class="ads-portfolio-img">
+          <article class="corp-portfolio-card">
+            <div class="corp-portfolio-category">Publishing</div>
+            <div class="corp-portfolio-img">
               <img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Corporate Publications">
             </div>
-            <div class="ads-portfolio-overlay">
+            <div class="corp-portfolio-overlay">
               <h4>Corporate Publications</h4>
               <p>Designing and publishing the PRSI National Award-winning monthly E-Newsletters, maintaining robust stakeholder communication and internal branding.</p>
             </div>
           </article>
 
           <!-- Card 4: Event Sponsorships -->
-          <article class="ads-portfolio-card">
-            <div class="ads-portfolio-category">Sponsorships</div>
-            <div class="ads-portfolio-img">
+          <article class="corp-portfolio-card">
+            <div class="corp-portfolio-category">Sponsorships</div>
+            <div class="corp-portfolio-img">
               <img src="https://images.unsplash.com/photo-1492539161849-b2b18e79c85f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Event Sponsorships">
             </div>
-            <div class="ads-portfolio-overlay">
+            <div class="corp-portfolio-overlay">
               <h4>Event Sponsorships</h4>
               <p>Strategic financial and branding support for premier national-level exhibitions, energy conclaves, and prominent cultural hubs like the Neyveli Book Fair.</p>
             </div>
@@ -634,17 +634,17 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact-container" class="ads-contact-section">
-      <div class="ads-container">
-        <div class="ads-section-header">
+    <section id="contact-container" class="corp-contact-section">
+      <div class="corp-container">
+        <div class="corp-section-header">
           <h2>Contact Us</h2>
           <p>For official inquiries regarding media partnerships, advertising rates, and corporate sponsorships, please reach out to our communications desk.</p>
         </div>
 
-        <div class="ads-contact-grid">
+        <div class="corp-contact-grid">
           
-          <div class="ads-contact-card">
-            <div class="ads-contact-icon">
+          <div class="corp-contact-card">
+            <div class="corp-contact-icon">
               <i class="fa-solid fa-location-dot"></i>
             </div>
             <h4>Location</h4>
@@ -652,8 +652,8 @@
 Museum Road, Block-2, Neyveli Township, Neyveli, Cuddalore Dt., Tamil Nadu - 607801</p>
           </div>
 
-          <div class="ads-contact-card">
-            <div class="ads-contact-icon">
+          <div class="corp-contact-card">
+            <div class="corp-contact-icon">
               <i class="fa-solid fa-envelope"></i>
             </div>
             <h4>Email</h4>
@@ -661,8 +661,8 @@ Museum Road, Block-2, Neyveli Township, Neyveli, Cuddalore Dt., Tamil Nadu - 607
             <p>Copy to: <a href="mailto:ccd@nlcindia.in">ccd@nlcindia.in</a></p>
           </div>
 
-          <div class="ads-contact-card">
-            <div class="ads-contact-icon">
+          <div class="corp-contact-card">
+            <div class="corp-contact-icon">
               <i class="fa-solid fa-phone"></i>
             </div>
             <h4>Landline</h4>
